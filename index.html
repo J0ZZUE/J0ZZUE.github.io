@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Jossue (J0ZZUE) — Full-Stack &amp; Systems Engineer</title>
+  <meta name="description" content="Editorial systems engineering portfolio — AI Platforms, Hybrid RAG, Reactive API Gateways, Air-Gapped AppSec & Local-First Apps." />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Jossue (J0ZZUE) — Full-Stack &amp; Systems Engineer" />
+  <meta property="og:description" content="AI Platforms, Reactive Gateways, Air-Gapped AppSec &amp; Editorial Local-First Interfaces." />
+  <meta property="og:url" content="https://j0zzue.github.io/" />
+  <meta property="og:image" content="https://j0zzue.github.io/assets/social-preview.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main" data-i18n="skip">Skip to content</a>
+
+  <header class="nav-shell">
+    <nav class="nav" aria-label="Primary">
+      <a class="nav-brand" href="#top">
+        <span class="brand-mark" aria-hidden="true">J</span>
+        <span class="brand-text">J0ZZUE</span>
+      </a>
+      <div class="nav-links">
+        <a href="#systems" data-i18n="navSystems">Systems</a>
+        <a href="#architecture" data-i18n="navArchitecture">Architecture</a>
+        <a href="#stack" data-i18n="navStack">Stack</a>
+        <a href="#contact" data-i18n="navContact">Contact</a>
+      </div>
+      <div class="nav-controls">
+        <button id="langToggle" class="ctrl-btn mono" type="button" aria-label="Switch language">ES</button>
+        <button id="themeToggle" class="ctrl-btn icon-btn" type="button" aria-label="Toggle color theme" aria-pressed="true">
+          <svg id="themeIcon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41"></path>
+          </svg>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section id="top" class="hero container">
+      <div class="hero-copy">
+        <div class="avail-pill">
+          <span class="live-dot" aria-hidden="true"></span>
+          <span data-i18n="availBadge">Available · Freelance · Puebla, MX</span>
+        </div>
+        <h1 class="hero-title">Jossue</h1>
+        <p class="hero-lead" data-i18n="heroLead">Full-Stack &amp; Systems Engineer</p>
+        <p class="hero-sub" data-i18n="heroSub">
+          Designing secure, observable backends and calm, high-contrast editorial interfaces — from hybrid RAG orchestration and reactive API gateways to air-gapped AppSec tooling and local-first apps.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#systems" data-i18n="ctaExplore">Explore Systems</a>
+          <a class="btn btn-secondary" href="#contact" data-i18n="ctaContact">Contact / Hire</a>
+          <a class="btn btn-ghost" href="https://github.com/J0ZZUE" target="_blank" rel="noopener noreferrer" data-i18n="ctaGithub">GitHub Profile</a>
+        </div>
+      </div>
+
+      <aside class="telemetry-card" aria-label="Portfolio telemetry">
+        <div class="tel-head">
+          <span class="tel-eyebrow mono"><span class="live-dot" aria-hidden="true"></span><span data-i18n="telTitle">PORTFOLIO TELEMETRY</span></span>
+          <span class="mono tel-ver">J0ZZUE</span>
+        </div>
+        <div class="tel-grid">
+          <div class="tel-tile">
+            <span class="tel-lbl mono" data-i18n="telSystems">SHIPPED SYSTEMS</span>
+            <strong class="tel-val">04</strong>
+            <span class="tel-hint" data-i18n="telSystemsHint">3 Open Source · 1 Private</span>
+          </div>
+          <div class="tel-tile">
+            <span class="tel-lbl mono" data-i18n="telCi">CI PIPELINES</span>
+            <strong class="tel-val ok">100%</strong>
+            <span class="tel-hint" data-i18n="telCiHint">All workflows green</span>
+          </div>
+          <div class="tel-tile">
+            <span class="tel-lbl mono" data-i18n="telAdrs">DOCUMENTED ADRS</span>
+            <strong class="tel-val violet">11+</strong>
+            <span class="tel-hint" data-i18n="telAdrsHint">Real trade-offs recorded</span>
+          </div>
+          <div class="tel-tile">
+            <span class="tel-lbl mono" data-i18n="telPublic">PUBLIC REPOS</span>
+            <strong class="tel-val accent" id="liveRepos">04</strong>
+            <span class="tel-hint" data-i18n="telPublicHint">Live from GitHub API</span>
+          </div>
+        </div>
+      </aside>
+    </section>
+
+    <section id="systems" class="section container">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow mono" data-i18n="systemsEyebrow">01 // FEATURED SYSTEMS</p>
+          <h2 class="section-title" data-i18n="systemsTitle">Selected Engineering Work</h2>
+          <p class="section-sub" data-i18n="systemsSub">
+            Production-oriented systems built with strict isolation, measurable latency SLOs, and intentional light/dark design systems.
+          </p>
+        </div>
+        <div class="filters" role="tablist" aria-label="Filter projects">
+          <button class="filter-btn active" type="button" data-filter="all" role="tab" aria-selected="true" data-i18n="filterAll">All</button>
+          <button class="filter-btn" type="button" data-filter="ai" role="tab" aria-selected="false" data-i18n="filterAi">AI &amp; RAG</button>
+          <button class="filter-btn" type="button" data-filter="backend" role="tab" aria-selected="false" data-i18n="filterBackend">Gateways</button>
+          <button class="filter-btn" type="button" data-filter="security" role="tab" aria-selected="false" data-i18n="filterSecurity">AppSec</button>
+          <button class="filter-btn" type="button" data-filter="local-first" role="tab" aria-selected="false" data-i18n="filterLocal">Local-First</button>
+        </div>
+      </div>
+      <div id="projectsGrid" class="projects-grid"></div>
+    </section>
+
+    <section id="architecture" class="section container">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow mono" data-i18n="archEyebrow">02 // ARCHITECTURE NOTES</p>
+          <h2 class="section-title" data-i18n="archTitle">Verified Decisions &amp; Benchmarks</h2>
+          <p class="section-sub" data-i18n="archSub">
+            Real engineering decision records (ADRs) and reproducible benchmarks directly from each repository.
+          </p>
+        </div>
+      </div>
+      <div id="archGrid" class="arch-grid"></div>
+    </section>
+
+    <section id="stack" class="section container">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow mono" data-i18n="stackEyebrow">03 // CAPABILITIES &amp; PRINCIPLES</p>
+          <h2 class="section-title" data-i18n="stackTitle">Multi-Runtime Stack &amp; Standards</h2>
+        </div>
+      </div>
+      <div id="stackGrid" class="stack-grid"></div>
+      <div id="principlesGrid" class="principles-grid"></div>
+    </section>
+
+    <section id="contact" class="section container">
+      <div class="contact-card">
+        <div>
+          <p class="eyebrow mono" data-i18n="contactEyebrow">04 // CONTACT &amp; AVAILABILITY</p>
+          <h2 class="section-title" data-i18n="contactTitle">Let's build something reliable.</h2>
+          <p class="section-sub" data-i18n="contactSub">
+            Available for freelance architecture, full-stack systems, API platforms, AppSec tooling, and editorial web interfaces.
+          </p>
+          <div class="contact-actions">
+            <a class="btn btn-primary" href="https://github.com/J0ZZUE/J0ZZUE/discussions" target="_blank" rel="noopener noreferrer" data-i18n="btnDiscussions">Start a GitHub Discussion</a>
+            <a class="btn btn-secondary" href="https://github.com/J0ZZUE" target="_blank" rel="noopener noreferrer">GitHub @J0ZZUE</a>
+          </div>
+        </div>
+        <div class="email-list">
+          <div class="email-row">
+            <div>
+              <span class="mono email-lbl">PRIMARY · GMAIL</span>
+              <a class="email-addr" href="mailto:kpojos2@gmail.com">kpojos2@gmail.com</a>
+            </div>
+            <button class="copy-btn mono" type="button" data-copy="kpojos2@gmail.com" data-i18n="btnCopy">Copy</button>
+          </div>
+          <div class="email-row">
+            <div>
+              <span class="mono email-lbl">SECONDARY · HOTMAIL</span>
+              <a class="email-addr" href="mailto:metanait.211@hotmail.com">metanait.211@hotmail.com</a>
+            </div>
+            <button class="copy-btn mono" type="button" data-copy="metanait.211@hotmail.com" data-i18n="btnCopy">Copy</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer container">
+    <span class="mono">J0ZZUE · Puebla, Pue., Mexico</span>
+    <span class="footer-note" data-i18n="footerNote">Built without bloat · Zero runtime dependencies · Adaptive Dark/Light</span>
+  </footer>
+
+  <dialog id="inspector" class="inspector" aria-labelledby="inspectorTitle">
+    <div id="inspectorBody" class="inspector-inner"></div>
+  </dialog>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
