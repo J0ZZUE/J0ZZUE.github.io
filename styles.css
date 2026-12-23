@@ -1,46 +1,50 @@
 :root,
 [data-theme="dark"] {
-  --bg: #090c12;
-  --card: #10151e;
-  --elev: #161d2a;
-  --glass: rgba(16, 21, 30, 0.72);
-  --border: rgba(255, 255, 255, 0.1);
-  --border-strong: rgba(255, 255, 255, 0.16);
-  --text: #f8fafc;
-  --sub: #cbd5e1;
-  --muted: #8e9aaf;
-  --accent: #36c2d6;
-  --accent-ink: #062127;
-  --ok: #3dd68c;
-  --violet: #818cf8;
-  --coral: #ea7054;
-  --amber: #f0b354;
-  --shadow: 0 22px 54px rgba(0, 0, 0, 0.5);
-  --glow-1: rgba(54, 194, 214, 0.14);
-  --glow-2: rgba(129, 140, 248, 0.12);
-  --dot: rgba(241, 245, 249, 0.055);
+  --bg: #111214;
+  --card: #181a1f;
+  --elev: #20232a;
+  --glass: rgba(24, 26, 31, 0.82);
+  --border: rgba(255, 255, 255, 0.08);
+  --border-strong: rgba(255, 255, 255, 0.14);
+  --text: #f4f4f5;
+  --sub: #b8bcc6;
+  --muted: #848894;
+  --accent: #7ca5ad;
+  --accent-ink: #111214;
+  --btn-primary-bg: #f4f4f5;
+  --btn-primary-ink: #111214;
+  --ok: #6ea88a;
+  --violet: #9aa2c8;
+  --coral: #c88a73;
+  --amber: #c9a46b;
+  --shadow: 0 18px 42px rgba(0, 0, 0, 0.36);
+  --glow-1: rgba(255, 255, 255, 0.032);
+  --glow-2: rgba(124, 165, 173, 0.045);
+  --dot: rgba(255, 255, 255, 0.035);
 }
 
 [data-theme="light"] {
-  --bg: #f9f8f4;
+  --bg: #faf9f6;
   --card: #ffffff;
-  --elev: #f3f2ec;
-  --glass: rgba(255, 255, 255, 0.8);
-  --border: rgba(20, 23, 26, 0.1);
-  --border-strong: rgba(20, 23, 26, 0.16);
-  --text: #14171a;
-  --sub: #334155;
-  --muted: #5b6472;
-  --accent: #0b6b7a;
+  --elev: #f3f1ec;
+  --glass: rgba(250, 249, 246, 0.86);
+  --border: rgba(24, 24, 27, 0.09);
+  --border-strong: rgba(24, 24, 27, 0.15);
+  --text: #18181b;
+  --sub: #474a54;
+  --muted: #6e727d;
+  --accent: #2b5b63;
   --accent-ink: #ffffff;
-  --ok: #157a46;
-  --violet: #4338ca;
-  --coral: #b83b28;
-  --amber: #b4690e;
-  --shadow: 0 18px 42px rgba(20, 23, 26, 0.08);
-  --glow-1: rgba(11, 107, 122, 0.09);
-  --glow-2: rgba(67, 56, 202, 0.07);
-  --dot: rgba(20, 23, 26, 0.05);
+  --btn-primary-bg: #18181b;
+  --btn-primary-ink: #faf9f6;
+  --ok: #2e6b4f;
+  --violet: #46518f;
+  --coral: #9a4d35;
+  --amber: #946a2c;
+  --shadow: 0 14px 34px rgba(24, 24, 27, 0.06);
+  --glow-1: rgba(24, 24, 27, 0.025);
+  --glow-2: rgba(43, 91, 99, 0.035);
+  --dot: rgba(24, 24, 27, 0.04);
 }
 
 * {
@@ -150,8 +154,8 @@ body {
   width: 30px;
   height: 30px;
   border-radius: 9px;
-  background: linear-gradient(135deg, var(--accent), var(--violet));
-  color: #ffffff;
+  background: linear-gradient(135deg, #2b5b63, #46518f);
+  color: #faf9f6;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -231,7 +235,7 @@ body {
   height: 7px;
   border-radius: 999px;
   background: var(--ok);
-  box-shadow: 0 0 10px var(--ok);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--ok) 22%, transparent);
   display: inline-block;
   flex-shrink: 0;
 }
@@ -283,10 +287,10 @@ body {
 }
 .btn:active { transform: scale(0.97); }
 .btn-primary {
-  background: var(--accent);
-  color: var(--accent-ink);
+  background: var(--btn-primary-bg);
+  color: var(--btn-primary-ink);
 }
-.btn-primary:hover { filter: brightness(1.06); }
+.btn-primary:hover { opacity: 0.9; }
 .btn-secondary {
   background: var(--card);
   color: var(--text);
@@ -410,8 +414,8 @@ body {
 }
 .filter-btn:hover { color: var(--text); }
 .filter-btn.active {
-  background: var(--accent);
-  color: var(--accent-ink);
+  background: var(--btn-primary-bg);
+  color: var(--btn-primary-ink);
 }
 
 /* Projects Bento Grid */
@@ -655,6 +659,112 @@ body {
   border-top: 1px solid var(--border);
   font-size: 12px;
   color: var(--muted);
+}
+
+/* Hero Spotlight & Inline Blueprint */
+.spotlight-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 22px;
+  padding: 18px;
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.spot-tabs {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 4px;
+  background: var(--elev);
+  border: 1px solid var(--border);
+  padding: 4px;
+  border-radius: 11px;
+}
+.spot-tab {
+  border: none;
+  background: transparent;
+  color: var(--muted);
+  font-size: 11.5px;
+  font-weight: 600;
+  padding: 6px 8px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background-color 0.16s ease, color 0.16s ease;
+}
+.spot-tab:hover { color: var(--text); }
+.spot-tab.active {
+  background: var(--card);
+  color: var(--text);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
+}
+.spot-media {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  background: var(--elev);
+  cursor: pointer;
+}
+.spot-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: left top;
+  display: block;
+}
+.spot-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.spot-metric { font-size: 11px; font-weight: 700; color: var(--accent); }
+.spot-kpis {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+}
+.spot-kpi { display: flex; flex-direction: column; gap: 2px; }
+.spot-kpi strong { font-size: 17px; font-weight: 800; color: var(--text); line-height: 1.1; }
+.spot-kpi span { font-size: 9px; font-weight: 700; letter-spacing: 0.06em; color: var(--muted); }
+
+.arch-blueprint {
+  margin-bottom: 18px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 18px;
+  overflow: hidden;
+}
+.arch-blueprint svg { width: 100%; height: auto; display: block; }
+
+.insp-tabs {
+  display: inline-flex;
+  gap: 4px;
+  background: var(--elev);
+  border: 1px solid var(--border);
+  padding: 4px;
+  border-radius: 10px;
+  align-self: flex-start;
+}
+.insp-tab {
+  border: none;
+  background: transparent;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 600;
+  padding: 6px 12px;
+  border-radius: 7px;
+  cursor: pointer;
+}
+.insp-tab.active {
+  background: var(--card);
+  color: var(--text);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.14);
 }
 
 /* Inspector Dialog */

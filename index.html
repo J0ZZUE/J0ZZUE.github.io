@@ -63,32 +63,29 @@
         </div>
       </div>
 
-      <aside class="telemetry-card" aria-label="Portfolio telemetry">
-        <div class="tel-head">
-          <span class="tel-eyebrow mono"><span class="live-dot" aria-hidden="true"></span><span data-i18n="telTitle">PORTFOLIO TELEMETRY</span></span>
-          <span class="mono tel-ver">J0ZZUE</span>
+      <aside class="spotlight-card" aria-label="System spotlight">
+        <div class="tel-head" style="margin-bottom:0;padding-bottom:10px;">
+          <span class="tel-eyebrow mono"><span class="live-dot" aria-hidden="true"></span><span data-i18n="spotlightTitle">SYSTEM SPOTLIGHT</span></span>
+          <span class="mono tel-ver" id="spotVer">v0.2.0</span>
         </div>
-        <div class="tel-grid">
-          <div class="tel-tile">
-            <span class="tel-lbl mono" data-i18n="telSystems">SHIPPED SYSTEMS</span>
-            <strong class="tel-val">04</strong>
-            <span class="tel-hint" data-i18n="telSystemsHint">3 Open Source · 1 Private</span>
-          </div>
-          <div class="tel-tile">
-            <span class="tel-lbl mono" data-i18n="telCi">CI PIPELINES</span>
-            <strong class="tel-val ok">100%</strong>
-            <span class="tel-hint" data-i18n="telCiHint">All workflows green</span>
-          </div>
-          <div class="tel-tile">
-            <span class="tel-lbl mono" data-i18n="telAdrs">DOCUMENTED ADRS</span>
-            <strong class="tel-val violet">11+</strong>
-            <span class="tel-hint" data-i18n="telAdrsHint">Real trade-offs recorded</span>
-          </div>
-          <div class="tel-tile">
-            <span class="tel-lbl mono" data-i18n="telPublic">PUBLIC REPOS</span>
-            <strong class="tel-val accent" id="liveRepos">04</strong>
-            <span class="tel-hint" data-i18n="telPublicHint">Live from GitHub API</span>
-          </div>
+        <div class="spot-tabs" role="tablist" aria-label="Spotlight systems">
+          <button class="spot-tab active" type="button" data-spot="aether" role="tab" aria-selected="true">Aether</button>
+          <button class="spot-tab" type="button" data-spot="apiforge" role="tab" aria-selected="false">APIForge</button>
+          <button class="spot-tab" type="button" data-spot="devvault" role="tab" aria-selected="false">DevVault</button>
+          <button class="spot-tab" type="button" data-spot="folio" role="tab" aria-selected="false">Folio</button>
+        </div>
+        <div id="spotMedia" class="spot-media" role="button" tabindex="0" data-inspect="aether" aria-label="Inspect spotlight project">
+          <img id="spotImg" src="assets/screenshots/aether-dark.png" alt="Aether live interface" />
+        </div>
+        <div class="spot-meta">
+          <span class="mono spot-metric" id="spotMetric">◆ 15.4 ms SSE cancel · p95 5.6 ms</span>
+          <button id="spotInspectBtn" class="btn btn-secondary btn-sm" type="button" data-inspect="aether">Inspect</button>
+        </div>
+        <div class="spot-kpis">
+          <div class="spot-kpi"><strong>04</strong><span class="mono">SYSTEMS</span></div>
+          <div class="spot-kpi"><strong style="color:var(--ok)">100%</strong><span class="mono">CI</span></div>
+          <div class="spot-kpi"><strong style="color:var(--violet)">11+</strong><span class="mono">ADRS</span></div>
+          <div class="spot-kpi"><strong id="liveRepos" style="color:var(--accent)">04</strong><span class="mono">REPOS</span></div>
         </div>
       </aside>
     </section>
@@ -122,6 +119,57 @@
             Real engineering decision records (ADRs) and reproducible benchmarks directly from each repository.
           </p>
         </div>
+      </div>
+      <div class="arch-blueprint" aria-label="Systems architecture blueprint">
+        <svg viewBox="0 0 1120 220" role="img" aria-label="Systems flowing through shared pillars to verified outcomes">
+          <text x="16" y="24" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700" letter-spacing="1.2" fill="var(--muted)">SHIPPED SYSTEMS</text>
+          <text x="410" y="24" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700" letter-spacing="1.2" fill="var(--accent)">SHARED FOUNDATIONS</text>
+          <text x="830" y="24" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700" letter-spacing="1.2" fill="var(--ok)">VERIFIED OUTCOMES</text>
+
+          <g fill="none" stroke="var(--border-strong)" stroke-width="1.3">
+            <path d="M 270 60 C 340 60, 340 60, 410 60" />
+            <path d="M 270 105 C 340 105, 340 105, 410 105" />
+            <path d="M 270 150 C 340 150, 340 150, 410 150" />
+            <path d="M 270 195 C 340 195, 340 195, 410 195" />
+            <path d="M 690 60 C 760 60, 760 60, 830 60" />
+            <path d="M 690 105 C 760 105, 760 105, 830 105" />
+            <path d="M 690 150 C 760 150, 760 150, 830 150" />
+            <path d="M 690 195 C 760 195, 760 195, 830 195" />
+          </g>
+
+          <g font-family="Plus Jakarta Sans, sans-serif" font-size="13" font-weight="700" fill="var(--text)">
+            <rect x="16" y="42" width="254" height="34" rx="9" fill="var(--elev)" stroke="var(--border)"/>
+            <circle cx="34" cy="59" r="4" fill="var(--accent)"/><text x="48" y="64">Aether</text>
+            <rect x="16" y="87" width="254" height="34" rx="9" fill="var(--elev)" stroke="var(--border)"/>
+            <circle cx="34" cy="104" r="4" fill="#82A6C2"/><text x="48" y="109">APIForge</text>
+            <rect x="16" y="132" width="254" height="34" rx="9" fill="var(--elev)" stroke="var(--border)"/>
+            <circle cx="34" cy="149" r="4" fill="var(--violet)"/><text x="48" y="154">DevVault</text>
+            <rect x="16" y="177" width="254" height="34" rx="9" fill="var(--elev)" stroke="var(--border)"/>
+            <circle cx="34" cy="194" r="4" fill="var(--coral)"/><text x="48" y="199">Folio</text>
+          </g>
+
+          <g font-family="JetBrains Mono, monospace" font-size="11" font-weight="600" fill="var(--sub)">
+            <rect x="410" y="42" width="280" height="34" rx="9" fill="var(--elev)" stroke="var(--border)"/>
+            <text x="428" y="63">Zero-Trust · FORCE RLS</text>
+            <rect x="410" y="87" width="280" height="34" rx="9" fill="var(--elev)" stroke="var(--border)"/>
+            <text x="428" y="108">PG 18 · pgvector · Valkey 8</text>
+            <rect x="410" y="132" width="280" height="34" rx="9" fill="var(--elev)" stroke="var(--border)"/>
+            <text x="428" y="153">Air-Gap · SHA-256 Pinning</text>
+            <rect x="410" y="177" width="280" height="34" rx="9" fill="var(--elev)" stroke="var(--border)"/>
+            <text x="428" y="198">Editorial UI · WCAG 2.1 AA</text>
+          </g>
+
+          <g font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" fill="var(--text)">
+            <rect x="830" y="42" width="274" height="34" rx="9" fill="var(--elev)" stroke="var(--border)"/>
+            <circle cx="848" cy="59" r="3.5" fill="var(--ok)"/><text x="862" y="63">15.4 ms SSE Cancel</text>
+            <rect x="830" y="87" width="274" height="34" rx="9" fill="var(--elev)" stroke="var(--border)"/>
+            <circle cx="848" cy="104" r="3.5" fill="var(--ok)"/><text x="862" y="108">8.4 ms Gateway p95</text>
+            <rect x="830" y="132" width="274" height="34" rx="9" fill="var(--elev)" stroke="var(--border)"/>
+            <circle cx="848" cy="149" r="3.5" fill="var(--ok)"/><text x="862" y="153">4 Air-Gapped Scanners</text>
+            <rect x="830" y="177" width="274" height="34" rx="9" fill="var(--elev)" stroke="var(--border)"/>
+            <circle cx="848" cy="194" r="3.5" fill="var(--ok)"/><text x="862" y="198">100% Client-Side PWA</text>
+          </g>
+        </svg>
       </div>
       <div id="archGrid" class="arch-grid"></div>
     </section>

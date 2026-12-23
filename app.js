@@ -6,6 +6,7 @@ const state = {
     localStorage.getItem("j0zzue_theme") ||
     (window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark"),
   filter: "all",
+  spotlight: "aether",
   lastFocus: null,
 };
 
@@ -33,6 +34,7 @@ function applyTheme(theme) {
         : `<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>`;
   }
   renderProjects();
+  renderSpotlight();
 }
 
 function applyLang(lang) {
@@ -47,9 +49,34 @@ function applyLang(lang) {
   const toggle = $("#langToggle");
   if (toggle) toggle.textContent = lang === "en" ? "ES" : "EN";
   renderProjects();
+  renderSpotlight();
   renderArch();
   renderStack();
   renderPrinciples();
+}
+
+function renderSpotlight() {
+  const p = PROJECTS.find((x) => x.id === state.spotlight) || PROJECTS[0];
+  if (!p) return;
+  const isDark = state.theme === "dark";
+  const img = $("#spotImg");
+  const ver = $("#spotVer");
+  const metric = $("#spotMetric");
+  const media = $("#spotMedia");
+  const btn = $("#spotInspectBtn");
+  if (img) {
+    img.src = isDark ? p.shotDark : p.shotLight;
+    img.alt = `${p.name} — ${p.domain[state.lang]}`;
+  }
+  if (ver) ver.textContent = p.version;
+  if (metric) metric.textContent = `◆ ${p.metric[state.lang]}`;
+  if (media) media.dataset.inspect = p.id;
+  if (btn) btn.dataset.inspect = p.id;
+  $$("[data-spot]").forEach((t) => {
+    const active = t.dataset.spot === p.id;
+    t.classList.toggle("active", active);
+    t.setAttribute("aria-selected", String(active));
+  });
 }
 
 function renderProjects() {
@@ -158,6 +185,13 @@ function openInspector(id, triggerEl) {
          <a class="btn btn-ghost btn-sm" href="https://github.com/${p.repo}/blob/main/SECURITY.md" target="_blank" rel="noopener noreferrer">${esc(dict.modalSecurity)}</a>`
       : `<span class="pill pill-private mono">${esc(dict.badgePrivate)}</span> <span style="font-size:13px;color:var(--muted)">${esc(dict.modalPrivateNote)}</span>`;
 
+  const mediaTabs = p.demoGif
+    ? `<div class="insp-tabs" role="tablist" aria-label="Media view">
+         <button class="insp-tab active" type="button" data-insp-media="shot" role="tab" aria-selected="true">${esc(dict.tabScreenshot)}</button>
+         <button class="insp-tab" type="button" data-insp-media="demo" role="tab" aria-selected="false">${esc(dict.tabDemo)}</button>
+       </div>`
+    : "";
+
   body.innerHTML = `
     <div class="insp-head">
       <div>
@@ -166,7 +200,8 @@ function openInspector(id, triggerEl) {
       </div>
       <button id="closeInspector" class="ctrl-btn icon-btn" type="button" aria-label="${esc(dict.modalClose)}">✕</button>
     </div>
-    <img class="insp-shot" src="${shot}" alt="${esc(p.name)}" />
+    ${mediaTabs}
+    <img id="inspMediaImg" class="insp-shot" src="${shot}" data-shot="${shot}" data-demo="${p.demoGif || ""}" alt="${esc(p.name)}" />
     <div class="insp-grid">
       <div class="insp-box">
         <h4 class="mono">${esc(dict.modalChallenge)}</h4>
@@ -216,6 +251,26 @@ async function hydrateGitHubStats() {
 }
 
 document.addEventListener("click", (ev) => {
+  const spotTab = ev.target.closest("[data-spot]");
+  if (spotTab) {
+    state.spotlight = spotTab.dataset.spot;
+    renderSpotlight();
+    return;
+  }
+  const inspMediaTab = ev.target.closest("[data-insp-media]");
+  if (inspMediaTab) {
+    const img = $("#inspMediaImg");
+    if (img) {
+      const isDemo = inspMediaTab.dataset.inspMedia === "demo";
+      img.src = isDemo && img.dataset.demo ? img.dataset.demo : img.dataset.shot;
+      $$("[data-insp-media]").forEach((t) => {
+        const active = t === inspMediaTab;
+        t.classList.toggle("active", active);
+        t.setAttribute("aria-selected", String(active));
+      });
+    }
+    return;
+  }
   const inspectEl = ev.target.closest("[data-inspect]");
   if (inspectEl) {
     openInspector(inspectEl.dataset.inspect, inspectEl);
