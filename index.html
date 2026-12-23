@@ -1,12 +1,12 @@
 <!doctype html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="brass">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Jossue (J0ZZUE) — Systems Monograph &amp; Portfolio</title>
-  <meta name="description" content="Editorial systems engineering monograph by Jossue (J0ZZUE) — AI platforms, reactive API gateways, air-gapped AppSec tooling, and local-first apps." />
+  <title>Jossue (J0ZZUE) — Systems Monograph &amp; Interactive Lab</title>
+  <meta name="description" content="Editorial systems engineering monograph with live interactive simulations for AI platforms, reactive API gateways, and air-gapped AppSec tooling." />
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="Jossue (J0ZZUE) — Systems Monograph" />
+  <meta property="og:title" content="Jossue (J0ZZUE) — Systems Monograph &amp; Interactive Lab" />
   <meta property="og:description" content="AI Platforms, Reactive Gateways, Air-Gapped AppSec &amp; Local-First Editorial Apps." />
   <meta property="og:url" content="https://j0zzue.github.io/" />
   <meta property="og:image" content="https://j0zzue.github.io/assets/social-preview.png" />
@@ -27,22 +27,25 @@
         <span>Jossue</span>
       </a>
       <div class="nav-links">
+        <a href="#lab">Lab</a>
         <a href="#demos" data-i18n="navDemos">Demos</a>
         <a href="#systems" data-i18n="navWork">Work</a>
         <a href="#architecture" data-i18n="navArch">Architecture</a>
         <a href="#contact" data-i18n="navContact">Contact</a>
       </div>
       <div class="nav-controls">
+        <div class="swatches" role="group" aria-label="Color mood">
+          <button class="swatch sw-brass active" type="button" data-theme-pick="brass" title="Obsidian Brass" aria-label="Obsidian Brass theme"></button>
+          <button class="swatch sw-paper" type="button" data-theme-pick="paper" title="Atelier Paper" aria-label="Atelier Paper theme"></button>
+          <button class="swatch sw-slate" type="button" data-theme-pick="slate" title="Midnight Slate" aria-label="Midnight Slate theme"></button>
+        </div>
+        <button id="cmdkOpen" class="ctrl-btn kbd-btn mono" type="button" aria-label="Open command palette">⌘K</button>
         <button id="langToggle" class="ctrl-btn mono" type="button" aria-label="Switch language">ES</button>
-        <button id="themeToggle" class="ctrl-btn icon-btn" type="button" aria-label="Toggle color theme" aria-pressed="true">
-          <svg id="themeIcon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"></svg>
-        </button>
       </div>
     </nav>
   </header>
 
   <main id="main">
-    <!-- Hero: Calm Editorial Monograph Opening -->
     <section id="top" class="hero container">
       <div class="meta-rail mono">
         <span data-i18n="metaEdition">FOLIO · 2026</span>
@@ -58,41 +61,42 @@
       </p>
 
       <div class="hero-actions">
-        <a class="btn btn-primary" href="#systems" data-i18n="ctaWork">Explore Selected Work</a>
-        <a class="btn btn-line" href="#demos" data-i18n="ctaDemos">Watch Interactive Demos</a>
+        <a class="btn btn-primary" href="#lab">Launch Interactive Lab</a>
+        <a class="btn btn-line" href="#systems" data-i18n="ctaWork">Explore Selected Work</a>
         <a class="btn btn-quiet" href="#contact" data-i18n="ctaContact">Contact →</a>
       </div>
 
       <div class="kpi-ledger" role="region" aria-label="Key portfolio metrics">
-        <div class="kpi-cell">
-          <span class="kpi-num mono">04</span>
-          <span class="kpi-lbl mono" data-i18n="kpiSystems">Shipped Systems</span>
-        </div>
-        <div class="kpi-cell">
-          <span class="kpi-num mono sage">100%</span>
-          <span class="kpi-lbl mono" data-i18n="kpiCi">CI Verified</span>
-        </div>
-        <div class="kpi-cell">
-          <span class="kpi-num mono">11+</span>
-          <span class="kpi-lbl mono" data-i18n="kpiAdrs">Documented ADRs</span>
-        </div>
-        <div class="kpi-cell">
-          <span class="kpi-num mono accent" id="liveRepos">04</span>
-          <span class="kpi-lbl mono" data-i18n="kpiRepos">Public Repos</span>
-        </div>
+        <div class="kpi-cell"><span class="kpi-num mono">04</span><span class="kpi-lbl mono" data-i18n="kpiSystems">Shipped Systems</span></div>
+        <div class="kpi-cell"><span class="kpi-num mono sage">100%</span><span class="kpi-lbl mono" data-i18n="kpiCi">CI Verified</span></div>
+        <div class="kpi-cell"><span class="kpi-num mono">11+</span><span class="kpi-lbl mono" data-i18n="kpiAdrs">Documented ADRs</span></div>
+        <div class="kpi-cell"><span class="kpi-num mono accent" id="liveRepos">04</span><span class="kpi-lbl mono" data-i18n="kpiRepos">Public Repos</span></div>
       </div>
     </section>
 
-    <!-- [01] Dedicated 100%-Sharp Interactive Walkthrough Stage -->
+    <!-- [01] Live Interactive Engineering Lab -->
+    <section id="lab" class="section container">
+      <div class="sec-head">
+        <p class="eyebrow mono">[01] LIVE ENGINEERING LAB</p>
+        <h2 class="sec-title">Try the systems, don’t just read about them.</h2>
+        <p class="sec-sub">Interactive simulations grounded in real measured outputs: cancel a Valkey SSE stream in 15.4 ms, hit an atomic Lua 429 limit, or watch DevVault block the real <code>zod</code> symlink.</p>
+      </div>
+      <div class="lab-shell">
+        <div class="lab-tabs" role="tablist" aria-label="Engineering lab systems">
+          <button class="lab-tab active" type="button" data-lab-tab="aether" role="tab" aria-selected="true">Aether · RAG &amp; SSE</button>
+          <button class="lab-tab" type="button" data-lab-tab="apiforge" role="tab" aria-selected="false">APIForge · Lua &amp; SSRF</button>
+          <button class="lab-tab" type="button" data-lab-tab="devvault" role="tab" aria-selected="false">DevVault · Air-Gap Audit</button>
+        </div>
+        <div id="labStage" class="lab-stage"></div>
+      </div>
+    </section>
+
+    <!-- [02] 100%-Sharp Product Walkthrough Stage -->
     <section id="demos" class="section container">
       <div class="sec-head">
-        <div>
-          <p class="eyebrow mono" data-i18n="demoEyebrow">[01] INTERACTIVE WALKTHROUGH</p>
-          <h2 class="sec-title" data-i18n="demoTitle">Sharp, screen-by-screen demonstrations.</h2>
-          <p class="sec-sub" data-i18n="demoSub">
-            True-color 1440×900 WebP plates — no blurry GIF compression. Use the chapters below to step through each system or let the guided tour play.
-          </p>
-        </div>
+        <p class="eyebrow mono" data-i18n="demoEyebrow">[02] INTERACTIVE WALKTHROUGH</p>
+        <h2 class="sec-title" data-i18n="demoTitle">Sharp, screen-by-screen demonstrations.</h2>
+        <p class="sec-sub" data-i18n="demoSub">True-color 1440×900 WebP plates — click the screen to zoom at full clarity.</p>
       </div>
 
       <div class="stage-tabs" role="tablist" aria-label="Walkthrough projects">
@@ -108,13 +112,13 @@
           <div class="chrome-title" id="stageChromeTitle">Aether — Hybrid RAG Chat</div>
           <div class="chrome-step" id="stageChromeStep">01 / 06</div>
         </div>
-        <div class="stage-viewport">
+        <div id="stageViewport" class="stage-viewport" title="Click to zoom full screen">
           <img id="stageImg" src="assets/tour/aether-01.webp" alt="Aether Hybrid RAG Chat" />
         </div>
       </div>
 
       <div class="storyboard">
-        <div class="story-caption">
+        <div>
           <span class="story-title" id="storyTitle">Hybrid RAG Chat</span>
           <p class="story-desc" id="storyDesc">Verifiable pgvector HNSW + RRF citations with 15.4 ms cooperative SSE cancellation via Valkey 8.</p>
         </div>
@@ -130,11 +134,11 @@
       </div>
     </section>
 
-    <!-- [02] Selected Engineering Work: Alternating Monograph Rows -->
+    <!-- [03] Selected Engineering Work -->
     <section id="systems" class="section container">
       <div class="sec-head sec-head-row">
         <div>
-          <p class="eyebrow mono" data-i18n="workEyebrow">[02] SELECTED WORK</p>
+          <p class="eyebrow mono" data-i18n="workEyebrow">[03] SELECTED WORK</p>
           <h2 class="sec-title" data-i18n="workTitle">Production-oriented systems.</h2>
         </div>
         <div class="filter-bar" role="tablist" aria-label="Filter systems">
@@ -148,94 +152,64 @@
       <div id="workList" class="work-list"></div>
     </section>
 
-    <!-- [03] Architecture Blueprint & Swiss ADR Ledger -->
+    <!-- [04] Architecture Blueprint & Swiss ADR Ledger -->
     <section id="architecture" class="section container">
       <div class="sec-head">
-        <div>
-          <p class="eyebrow mono" data-i18n="archEyebrow">[03] ARCHITECTURE &amp; EVIDENCE</p>
-          <h2 class="sec-title" data-i18n="archTitle">Decisions recorded, not assumed.</h2>
-          <p class="sec-sub" data-i18n="archSub">
-            Direct links to real Architecture Decision Records (ADRs) and reproducible benchmarks committed in each repository.
-          </p>
-        </div>
+        <p class="eyebrow mono" data-i18n="archEyebrow">[04] ARCHITECTURE &amp; EVIDENCE</p>
+        <h2 class="sec-title" data-i18n="archTitle">Decisions recorded, not assumed.</h2>
+        <p class="sec-sub" data-i18n="archSub">Direct links to real Architecture Decision Records (ADRs) and reproducible benchmarks committed in each repository.</p>
       </div>
-
       <div class="blueprint-wrap">
         <svg viewBox="0 0 1120 220" role="img" aria-label="Systems architecture flow diagram">
           <text x="12" y="22" font-family="JetBrains Mono, monospace" font-size="10" font-weight="600" letter-spacing="1.4" fill="var(--ink-3)">SYSTEMS</text>
           <text x="412" y="22" font-family="JetBrains Mono, monospace" font-size="10" font-weight="600" letter-spacing="1.4" fill="var(--accent)">SHARED FOUNDATIONS</text>
           <text x="832" y="22" font-family="JetBrains Mono, monospace" font-size="10" font-weight="600" letter-spacing="1.4" fill="var(--sage)">VERIFIED OUTCOMES</text>
-
           <g fill="none" stroke="var(--line-strong)" stroke-width="1">
-            <path d="M 272 58 C 340 58, 344 58, 412 58"/>
-            <path d="M 272 104 C 340 104, 344 104, 412 104"/>
-            <path d="M 272 150 C 340 150, 344 150, 412 150"/>
-            <path d="M 272 196 C 340 196, 344 196, 412 196"/>
-            <path d="M 692 58 C 760 58, 764 58, 832 58"/>
-            <path d="M 692 104 C 760 104, 764 104, 832 104"/>
-            <path d="M 692 150 C 760 150, 764 150, 832 150"/>
-            <path d="M 692 196 C 760 196, 764 196, 832 196"/>
+            <path d="M 272 58 C 340 58, 344 58, 412 58"/><path d="M 272 104 C 340 104, 344 104, 412 104"/>
+            <path d="M 272 150 C 340 150, 344 150, 412 150"/><path d="M 272 196 C 340 196, 344 196, 412 196"/>
+            <path d="M 692 58 C 760 58, 764 58, 832 58"/><path d="M 692 104 C 760 104, 764 104, 832 104"/>
+            <path d="M 692 150 C 760 150, 764 150, 832 150"/><path d="M 692 196 C 760 196, 764 196, 832 196"/>
           </g>
-
           <g font-family="Plus Jakarta Sans, sans-serif" font-size="13" font-weight="600" fill="var(--ink)">
-            <rect x="12" y="40" width="260" height="36" rx="8" fill="var(--surface)" stroke="var(--line)"/>
-            <circle cx="30" cy="58" r="3.5" fill="var(--accent)"/><text x="44" y="62.5">Aether</text>
-            <rect x="12" y="86" width="260" height="36" rx="8" fill="var(--surface)" stroke="var(--line)"/>
-            <circle cx="30" cy="104" r="3.5" fill="#82A6C2"/><text x="44" y="108.5">APIForge</text>
-            <rect x="12" y="132" width="260" height="36" rx="8" fill="var(--surface)" stroke="var(--line)"/>
-            <circle cx="30" cy="150" r="3.5" fill="var(--indigo)"/><text x="44" y="154.5">DevVault</text>
-            <rect x="12" y="178" width="260" height="36" rx="8" fill="var(--surface)" stroke="var(--line)"/>
-            <circle cx="30" cy="196" r="3.5" fill="var(--warm)"/><text x="44" y="200.5">Folio</text>
+            <rect x="12" y="40" width="260" height="36" rx="8" fill="var(--surface)" stroke="var(--line)"/><circle cx="30" cy="58" r="3.5" fill="var(--accent)"/><text x="44" y="62.5">Aether</text>
+            <rect x="12" y="86" width="260" height="36" rx="8" fill="var(--surface)" stroke="var(--line)"/><circle cx="30" cy="104" r="3.5" fill="var(--indigo)"/><text x="44" y="108.5">APIForge</text>
+            <rect x="12" y="132" width="260" height="36" rx="8" fill="var(--surface)" stroke="var(--line)"/><circle cx="30" cy="150" r="3.5" fill="var(--sage)"/><text x="44" y="154.5">DevVault</text>
+            <rect x="12" y="178" width="260" height="36" rx="8" fill="var(--surface)" stroke="var(--line)"/><circle cx="30" cy="196" r="3.5" fill="var(--warm)"/><text x="44" y="200.5">Folio</text>
           </g>
-
           <g font-family="JetBrains Mono, monospace" font-size="11" font-weight="500" fill="var(--ink-2)">
-            <rect x="412" y="40" width="280" height="36" rx="8" fill="var(--surface)" stroke="var(--line)"/>
-            <text x="430" y="62">Zero-Trust · FORCE RLS</text>
-            <rect x="412" y="86" width="280" height="36" rx="8" fill="var(--surface)" stroke="var(--line)"/>
-            <text x="430" y="108">PG 18 · pgvector · Valkey 8</text>
-            <rect x="412" y="132" width="280" height="36" rx="8" fill="var(--surface)" stroke="var(--line)"/>
-            <text x="430" y="154">Air-Gap · SHA-256 Pinning</text>
-            <rect x="412" y="178" width="280" height="36" rx="8" fill="var(--surface)" stroke="var(--line)"/>
-            <text x="430" y="200">Editorial UI · WCAG 2.1 AA</text>
+            <rect x="412" y="40" width="280" height="36" rx="8" fill="var(--surface)" stroke="var(--line)"/><text x="430" y="62">Zero-Trust · FORCE RLS</text>
+            <rect x="412" y="86" width="280" height="36" rx="8" fill="var(--surface)" stroke="var(--line)"/><text x="430" y="108">PG 18 · pgvector · Valkey 8</text>
+            <rect x="412" y="132" width="280" height="36" rx="8" fill="var(--surface)" stroke="var(--line)"/><text x="430" y="154">Air-Gap · SHA-256 Pinning</text>
+            <rect x="412" y="178" width="280" height="36" rx="8" fill="var(--surface)" stroke="var(--line)"/><text x="430" y="200">Editorial UI · WCAG 2.1 AA</text>
           </g>
-
           <g font-family="JetBrains Mono, monospace" font-size="11" font-weight="600" fill="var(--ink)">
-            <rect x="832" y="40" width="276" height="36" rx="8" fill="var(--surface)" stroke="var(--line)"/>
-            <circle cx="850" cy="58" r="3" fill="var(--sage)"/><text x="864" y="62">15.4 ms SSE Cancel</text>
-            <rect x="832" y="86" width="276" height="36" rx="8" fill="var(--surface)" stroke="var(--line)"/>
-            <circle cx="850" cy="104" r="3" fill="var(--sage)"/><text x="864" y="108">8.4 ms Gateway p95</text>
-            <rect x="832" y="132" width="276" height="36" rx="8" fill="var(--surface)" stroke="var(--line)"/>
-            <circle cx="850" cy="150" r="3" fill="var(--sage)"/><text x="864" y="154">4 Air-Gapped Scanners</text>
-            <rect x="832" y="178" width="276" height="36" rx="8" fill="var(--surface)" stroke="var(--line)"/>
-            <circle cx="850" cy="196" r="3" fill="var(--sage)"/><text x="864" y="200">100% Client-Side PWA</text>
+            <rect x="832" y="40" width="276" height="36" rx="8" fill="var(--surface)" stroke="var(--line)"/><circle cx="850" cy="58" r="3" fill="var(--sage)"/><text x="864" y="62">15.4 ms SSE Cancel</text>
+            <rect x="832" y="86" width="276" height="36" rx="8" fill="var(--surface)" stroke="var(--line)"/><circle cx="850" cy="104" r="3" fill="var(--sage)"/><text x="864" y="108">8.4 ms Gateway p95</text>
+            <rect x="832" y="132" width="276" height="36" rx="8" fill="var(--surface)" stroke="var(--line)"/><circle cx="850" cy="150" r="3" fill="var(--sage)"/><text x="864" y="154">4 Air-Gapped Scanners</text>
+            <rect x="832" y="178" width="276" height="36" rx="8" fill="var(--surface)" stroke="var(--line)"/><circle cx="850" cy="196" r="3" fill="var(--sage)"/><text x="864" y="200">100% Client-Side PWA</text>
           </g>
         </svg>
       </div>
-
       <div id="adrLedger" class="adr-ledger"></div>
     </section>
 
-    <!-- [04] Capabilities & Principles: Architectural Hairline Columns -->
+    <!-- [05] Capabilities & Principles -->
     <section id="stack" class="section container">
       <div class="sec-head">
-        <div>
-          <p class="eyebrow mono" data-i18n="stackEyebrow">[04] CAPABILITIES &amp; PRINCIPLES</p>
-          <h2 class="sec-title" data-i18n="stackTitle">Multi-runtime stack and standards.</h2>
-        </div>
+        <p class="eyebrow mono" data-i18n="stackEyebrow">[05] CAPABILITIES &amp; PRINCIPLES</p>
+        <h2 class="sec-title" data-i18n="stackTitle">Multi-runtime stack and standards.</h2>
       </div>
       <div id="stackGrid" class="stack-ledger"></div>
       <div id="principlesGrid" class="principles-ledger"></div>
     </section>
 
-    <!-- [05] Contact & Availability -->
+    <!-- [06] Contact -->
     <section id="contact" class="section contact-band container">
       <div class="contact-layout">
         <div>
-          <p class="eyebrow mono" data-i18n="contactEyebrow">[05] CONTACT &amp; AVAILABILITY</p>
+          <p class="eyebrow mono" data-i18n="contactEyebrow">[06] CONTACT &amp; AVAILABILITY</p>
           <h2 class="contact-title" data-i18n-html="contactTitleHtml">Available for selected <em>freelance</em> &amp; systems architecture.</h2>
-          <p class="sec-sub" data-i18n="contactSub">
-            Reach out directly for backend platforms, AI pipelines, AppSec tooling, or calm high-contrast web interfaces.
-          </p>
+          <p class="sec-sub" data-i18n="contactSub">Reach out directly for backend platforms, AI pipelines, AppSec tooling, or calm high-contrast web interfaces.</p>
           <div class="hero-actions" style="margin-top:28px">
             <a class="btn btn-primary" href="https://github.com/J0ZZUE/J0ZZUE/discussions" target="_blank" rel="noopener noreferrer" data-i18n="btnDiscussions">GitHub Discussions</a>
             <a class="btn btn-line" href="https://github.com/J0ZZUE" target="_blank" rel="noopener noreferrer" data-i18n="btnGithub">GitHub @J0ZZUE</a>
@@ -243,24 +217,15 @@
         </div>
         <div class="contact-ledger">
           <div class="contact-row">
-            <div>
-              <span class="mono contact-lbl">PRIMARY · GMAIL</span>
-              <a class="contact-val" href="mailto:kpojos2@gmail.com">kpojos2@gmail.com</a>
-            </div>
+            <div><span class="mono contact-lbl">PRIMARY · GMAIL</span><a class="contact-val" href="mailto:kpojos2@gmail.com">kpojos2@gmail.com</a></div>
             <button class="copy-btn mono" type="button" data-copy="kpojos2@gmail.com" data-i18n="btnCopy">Copy</button>
           </div>
           <div class="contact-row">
-            <div>
-              <span class="mono contact-lbl">SECONDARY · HOTMAIL</span>
-              <a class="contact-val" href="mailto:metanait.211@hotmail.com">metanait.211@hotmail.com</a>
-            </div>
+            <div><span class="mono contact-lbl">SECONDARY · HOTMAIL</span><a class="contact-val" href="mailto:metanait.211@hotmail.com">metanait.211@hotmail.com</a></div>
             <button class="copy-btn mono" type="button" data-copy="metanait.211@hotmail.com" data-i18n="btnCopy">Copy</button>
           </div>
           <div class="contact-row">
-            <div>
-              <span class="mono contact-lbl">LOCATION &amp; TIMEZONE</span>
-              <span class="contact-val">Puebla, Pue., Mexico · UTC-6</span>
-            </div>
+            <div><span class="mono contact-lbl">LOCATION &amp; TIMEZONE</span><span class="contact-val">Puebla, Pue., Mexico · UTC-6</span></div>
           </div>
         </div>
       </div>
@@ -269,13 +234,15 @@
 
   <footer class="footer container">
     <span class="mono">J0ZZUE · 2026</span>
-    <span data-i18n="footerNote">Atelier Paper &amp; Night Studio · Zero runtime dependencies</span>
+    <span data-i18n="footerNote">Obsidian Brass · Atelier Paper · Midnight Slate</span>
   </footer>
 
-  <dialog id="inspector" class="inspector" aria-labelledby="inspectorTitle">
-    <div id="inspectorBody" class="inspector-inner"></div>
+  <dialog id="inspector" class="inspector" aria-labelledby="inspectorTitle"><div id="inspectorBody" class="inspector-inner"></div></dialog>
+  <dialog id="lightbox" class="lightbox" aria-label="Full-resolution plate preview"><img id="lightboxImg" src="" alt="" /></dialog>
+  <dialog id="cmdk" class="cmdk" aria-label="Command palette">
+    <input id="cmdkInput" class="cmdk-input" type="text" placeholder="Type a command or jump to..." autocomplete="off" />
+    <div id="cmdkList" class="cmdk-list"></div>
   </dialog>
-
   <div id="toast" class="toast mono" role="status" aria-live="polite"></div>
 
   <script type="module" src="app.js"></script>
