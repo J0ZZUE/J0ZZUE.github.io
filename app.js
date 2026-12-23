@@ -201,13 +201,45 @@ $("#cmdkList")?.addEventListener("click", (e) => {
 });
 $("#cmdk")?.addEventListener("click", (e) => { if (e.target.id === "cmdk") e.target.close(); });
 
-/* Lightbox Zoom */
+/* Lightbox Zoom & 24-bit Animated WebP Demos */
 $("#stageViewport")?.addEventListener("click", () => {
   const src = $("#stageImg")?.getAttribute("src"); if (!src) return;
   const lb = $("#lightbox"); const img = $("#lightboxImg");
   if (lb && img) { img.src = src; lb.showModal(); }
 });
+document.addEventListener("click", (ev) => {
+  const webp = ev.target.closest("[data-open-webp]");
+  if (!webp) return;
+  const lb = $("#lightbox"); const img = $("#lightboxImg");
+  if (lb && img) { img.src = webp.dataset.openWebp; lb.showModal(); }
+});
 $("#lightbox")?.addEventListener("click", () => $("#lightbox")?.close());
+
+/* Subtle Pointer Sheen on Key Surfaces */
+if (!reducedMotion) {
+  $$(".lab-shell, .stage-frame, .blueprint-wrap").forEach((el) => {
+    el.addEventListener("pointermove", (e) => {
+      const r = el.getBoundingClientRect();
+      el.style.setProperty("--mx", `${((e.clientX - r.left) / r.width) * 100}%`);
+      el.style.setProperty("--my", `${((e.clientY - r.top) / r.height) * 100}%`);
+    });
+  });
+
+  /* Spring Scroll Reveal & Active Nav Scroll-Spy */
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((en) => { if (en.isIntersecting) en.target.classList.add("is-visible"); });
+  }, { threshold: 0.08 });
+  $$(".section").forEach((sec) => { sec.classList.add("reveal"); io.observe(sec); });
+
+  const spy = new IntersectionObserver((entries) => {
+    entries.forEach((en) => {
+      if (!en.isIntersecting) return;
+      const id = `#${en.target.id}`;
+      $$(".nav-links a").forEach((a) => a.classList.toggle("active", a.getAttribute("href") === id));
+    });
+  }, { rootMargin: "-35% 0px -55% 0px" });
+  $$("main section[id]").forEach((s) => spy.observe(s));
+}
 
 document.addEventListener("keydown", (ev) => {
   if ((ev.metaKey || ev.ctrlKey) && ev.key.toLowerCase() === "k") { ev.preventDefault(); openCmdk(); return; }

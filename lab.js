@@ -72,7 +72,14 @@ export function initLab(getLang) {
           <div class="lab-btns">
             <button id="aeRun" class="btn btn-primary btn-sm" type="button">${isEs ? "Ejecutar escenario" : "Run Scenario"}</button>
             <button id="aeAbort" class="btn btn-line btn-sm" type="button" disabled>${isEs ? "Cancelar Stream (Valkey)" : "Abort Stream (Valkey)"}</button>
+            <button class="btn btn-quiet btn-sm mono" type="button" data-open-webp="assets/demos/aether.webp">▶ ${isEs ? "Demo 24-bit" : "24-bit Demo"}</button>
           </div>
+        </div>
+        <div class="lab-pipeline mono" id="labPipeline">
+          <div class="pipe-step" data-step="0"><span class="pipe-dot"></span>01 · Request</div>
+          <div class="pipe-step" data-step="1"><span class="pipe-dot"></span>02 · Policy Guard</div>
+          <div class="pipe-step" data-step="2"><span class="pipe-dot"></span>03 · RAG / Valkey</div>
+          <div class="pipe-step" data-step="3"><span class="pipe-dot"></span>04 · Verdict</div>
         </div>
         <div class="lab-console">
           <div class="lab-console-head mono">
@@ -130,6 +137,12 @@ export function initLab(getLang) {
     }
   }
 
+  function setPipe(states) {
+    root.querySelectorAll(".pipe-step").forEach((el, i) => {
+      el.className = `pipe-step${states[i] ? " " + states[i] : ""}`;
+    });
+  }
+
   function runAether() {
     const out = document.getElementById("labOut");
     const meta = document.getElementById("labMeta");
@@ -138,6 +151,7 @@ export function initLab(getLang) {
     stopAetherTimers();
 
     if (aetherScenario === "zip") {
+      setPipe(["pass", "block", "", "block"]);
       setStatus("422 RFC 9457", "err");
       out.textContent = JSON.stringify({
         type: "https://aether.local/errors/unsafe-archive",
@@ -151,6 +165,7 @@ export function initLab(getLang) {
     }
 
     if (aetherScenario === "agent") {
+      setPipe(["pass", "block", "", "warn"]);
       setStatus("403 DENIED", "warn");
       out.textContent = JSON.stringify({
         type: "https://aether.local/errors/tool-denied",
@@ -166,6 +181,7 @@ export function initLab(getLang) {
     let idx = 0;
     out.textContent = "";
     meta.innerHTML = `<span>&lt;retrieved_context untrusted="true"&gt;</span><span>arquitectura-seguridad.pdf · p.3 · rrf=0.0328</span>`;
+    setPipe(["pass", "pass", "warn", ""]);
     setStatus("200 STREAMING", "ok");
     if (abortBtn) abortBtn.disabled = false;
     startTs = performance.now();
@@ -178,6 +194,7 @@ export function initLab(getLang) {
     streamTimer = setInterval(() => {
       if (idx >= AETHER_STREAM_TOKENS.length) {
         stopAetherTimers();
+        setPipe(["pass", "pass", "pass", "pass"]);
         setStatus("200 DONE · 1.9 s", "ok");
         if (abortBtn) abortBtn.disabled = true;
         return;
@@ -196,6 +213,7 @@ export function initLab(getLang) {
       const out = document.getElementById("labOut");
       const abortBtn = document.getElementById("aeAbort");
       if (abortBtn) abortBtn.disabled = true;
+      setPipe(["pass", "pass", "warn", "warn"]);
       setStatus("202 CANCELLED · 15.4 ms", "warn");
       if (out) {
         out.textContent += `\n\n[valkey_pubsub] cancel_signal propagated -> asyncio.Event.set()\n[latency]       15.4 ms  (SLO < 500 ms)\n[postgres]      run.status = "cancelled"`;
