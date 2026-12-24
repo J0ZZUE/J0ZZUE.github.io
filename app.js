@@ -21,10 +21,14 @@ const $ = (s) => document.querySelector(s);
 const $$ = (s) => Array.from(document.querySelectorAll(s));
 const esc = (s) => String(s).replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll('"', "&quot;");
 
+const THEME_META = { brass: "#0E0F12", paper: "#F6F3EC", slate: "#0B0D14" };
+
 function applyTheme(theme) {
   state.theme = VALID_THEMES.includes(theme) ? theme : "brass";
   document.documentElement.dataset.theme = state.theme;
   localStorage.setItem("j0zzue_theme", state.theme);
+  const meta = $("#metaThemeColor");
+  if (meta) meta.setAttribute("content", THEME_META[state.theme] || "#0E0F12");
   $$("[data-theme-pick]").forEach((b) => b.classList.toggle("active", b.dataset.themePick === state.theme));
   renderWork();
 }
@@ -40,6 +44,8 @@ function applyLang(lang) {
   $$("[data-i18n-html]").forEach((el) => { const k = el.dataset.i18nHtml; if (dict[k]) el.innerHTML = dict[k]; });
   const lt = $("#langToggle");
   if (lt) lt.textContent = lang === "en" ? "ES" : "EN";
+  const ci = $("#cmdkInput");
+  if (ci && dict.cmdkPlaceholder) ci.placeholder = dict.cmdkPlaceholder;
   renderStage(); renderWork(); renderAdrs(); renderStack(); renderPrinciples(); updatePlayBtn(); lab.rerender();
 }
 
@@ -195,6 +201,14 @@ function openCmdk() {
 
 $("#cmdkOpen")?.addEventListener("click", openCmdk);
 $("#cmdkInput")?.addEventListener("input", (e) => renderCmdkList(e.target.value));
+$("#cmdkInput")?.addEventListener("keydown", (e) => {
+  const items = Array.from($("#cmdkList")?.querySelectorAll(".cmdk-item") || []);
+  if (!items.length) return;
+  let idx = items.findIndex((el) => el.classList.contains("active"));
+  if (e.key === "ArrowDown") { e.preventDefault(); idx = (idx + 1) % items.length; items.forEach((el, i) => el.classList.toggle("active", i === idx)); items[idx].scrollIntoView({ block: "nearest" }); }
+  else if (e.key === "ArrowUp") { e.preventDefault(); idx = (idx - 1 + items.length) % items.length; items.forEach((el, i) => el.classList.toggle("active", i === idx)); items[idx].scrollIntoView({ block: "nearest" }); }
+  else if (e.key === "Enter" && idx >= 0) { e.preventDefault(); items[idx].click(); }
+});
 $("#cmdkList")?.addEventListener("click", (e) => {
   const btn = e.target.closest("[data-cmdk-idx]"); if (!btn) return;
   $("#cmdk")?.close(); COMMANDS[Number(btn.dataset.cmdkIdx)]?.run();
@@ -202,18 +216,30 @@ $("#cmdkList")?.addEventListener("click", (e) => {
 $("#cmdk")?.addEventListener("click", (e) => { if (e.target.id === "cmdk") e.target.close(); });
 
 /* Lightbox Zoom & 24-bit Animated WebP Demos */
+function openLightbox(src, caption) {
+  const lb = $("#lightbox"); const img = $("#lightboxImg"); const cap = $("#lightboxCaption");
+  if (!lb || !img) return;
+  img.src = src;
+  if (cap) cap.textContent = caption || "Preview";
+  lb.showModal();
+}
 $("#stageViewport")?.addEventListener("click", () => {
   const src = $("#stageImg")?.getAttribute("src"); if (!src) return;
-  const lb = $("#lightbox"); const img = $("#lightboxImg");
-  if (lb && img) { img.src = src; lb.showModal(); }
+  openLightbox(src, $("#stageChromeTitle")?.textContent || "Preview");
 });
 document.addEventListener("click", (ev) => {
-  const webp = ev.target.closest("[data-open-webp]");
-  if (!webp) return;
-  const lb = $("#lightbox"); const img = $("#lightboxImg");
-  if (lb && img) { img.src = webp.dataset.openWebp; lb.showModal(); }
+  const webp = ev.target.closest("[data-open-webp]"); if (!webp) return;
+  openLightbox(webp.dataset.openWebp, webp.dataset.openWebp.split("/").pop());
 });
-$("#lightbox")?.addEventListener("click", () => $("#lightbox")?.close());
+$("#lightboxClose")?.addEventListener("click", () => $("#lightbox")?.close());
+$("#lightbox")?.addEventListener("click", (e) => { if (e.target.id === "lightbox") e.target.close(); });
+
+/* Reading Progress Bar */
+window.addEventListener("scroll", () => {
+  const bar = $("#readProgress"); if (!bar) return;
+  const max = document.documentElement.scrollHeight - window.innerHeight;
+  bar.style.width = max > 0 ? `${Math.min(100, (window.scrollY / max) * 100)}%` : "0%";
+}, { passive: true });
 
 /* Subtle Pointer Sheen on Key Surfaces */
 if (!reducedMotion) {

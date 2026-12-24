@@ -105,7 +105,14 @@ export function initLab(getLang) {
             <button id="afSsrf" class="btn btn-line btn-sm" type="button">Probe SSRF</button>
             <button id="afRevoke" class="btn btn-line btn-sm" type="button">${keyActive ? "Revoke Key" : "Restore Key"}</button>
             <button id="afReset" class="btn btn-quiet btn-sm" type="button">${isEs ? "Reiniciar" : "Reset"}</button>
+            <button class="btn btn-quiet btn-sm mono" type="button" data-open-webp="assets/demos/apiforge.webp">▶ ${isEs ? "Demo 24-bit" : "24-bit Demo"}</button>
           </div>
+        </div>
+        <div class="lab-pipeline mono" id="labPipeline">
+          <div class="pipe-step" data-step="0"><span class="pipe-dot"></span>01 · Request</div>
+          <div class="pipe-step" data-step="1"><span class="pipe-dot"></span>02 · Valkey Lua</div>
+          <div class="pipe-step" data-step="2"><span class="pipe-dot"></span>03 · PG18 RLS</div>
+          <div class="pipe-step" data-step="3"><span class="pipe-dot"></span>04 · Verdict</div>
         </div>
         <div class="lab-console">
           <div class="lab-console-head mono">
@@ -124,7 +131,14 @@ export function initLab(getLang) {
           </div>
           <div class="lab-btns">
             <button id="dvRun" class="btn btn-primary btn-sm" type="button">${isEs ? "Ejecutar auditoría air-gapped" : "Run Air-Gapped Audit"}</button>
+            <button class="btn btn-quiet btn-sm mono" type="button" data-open-webp="assets/demos/devvault.webp">▶ ${isEs ? "Demo 24-bit" : "24-bit Demo"}</button>
           </div>
+        </div>
+        <div class="lab-pipeline mono" id="labPipeline">
+          <div class="pipe-step" data-step="0"><span class="pipe-dot"></span>01 · Fetcher</div>
+          <div class="pipe-step" data-step="1"><span class="pipe-dot"></span>02 · Syft / SAST</div>
+          <div class="pipe-step" data-step="2"><span class="pipe-dot"></span>03 · Redact / OSV</div>
+          <div class="pipe-step" data-step="3"><span class="pipe-dot"></span>04 · Verdict</div>
         </div>
         <div class="lab-console">
           <div class="lab-console-head mono">
@@ -223,6 +237,7 @@ export function initLab(getLang) {
 
   function fireGateway(out) {
     if (!keyActive) {
+      setPipe(["pass", "block", "", "block"]);
       setStatus("401 REVOKED", "err");
       out.textContent = JSON.stringify({
         status: 401,
@@ -233,6 +248,7 @@ export function initLab(getLang) {
       return false;
     }
     if (luaCount >= luaMax) {
+      setPipe(["pass", "block", "", "warn"]);
       setStatus("429 LUA LIMIT", "err");
       out.textContent = JSON.stringify({
         type: "https://apiforge.local/errors/rate-limit-exceeded",
@@ -244,6 +260,7 @@ export function initLab(getLang) {
       return false;
     }
     luaCount += 1;
+    setPipe(["pass", "pass", "pass", "pass"]);
     setStatus(`200 OK · 8.4 ms`, "ok");
     out.textContent = `GET /gw/acme/orders  ->  200 OK  (8.4 ms p95)\nX-RateLimit-Remaining: ${luaMax - luaCount}\nX-Tenant-RLS: org_acme_demo (NOBYPASSRLS)\nAuthorization: [REDACTED]`;
     return true;
@@ -275,6 +292,7 @@ export function initLab(getLang) {
       out.textContent = log.join("\n");
     });
     document.getElementById("afSsrf")?.addEventListener("click", () => {
+      setPipe(["pass", "block", "", "block"]);
       setStatus("400 SSRF BLOCKED", "err");
       out.textContent = JSON.stringify({
         type: "https://apiforge.local/errors/ssrf-blocked",
@@ -327,6 +345,7 @@ export function initLab(getLang) {
       i += 1;
       if (i >= steps.length) {
         clearInterval(dvTimer);
+        setPipe(r.blocked ? ["block", "", "", "block"] : ["pass", "pass", "pass", "pass"]);
         setStatus(r.blocked ? "BLOCKED (SYMLINK)" : `COMPLETED · ${r.time}`, r.blocked ? "warn" : "ok");
       }
     }, 360);

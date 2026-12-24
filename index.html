@@ -11,6 +11,8 @@
   <meta property="og:url" content="https://j0zzue.github.io/" />
   <meta property="og:image" content="https://j0zzue.github.io/assets/social-preview.png" />
   <meta name="twitter:card" content="summary_large_image" />
+  <link rel="canonical" href="https://j0zzue.github.io/" />
+  <meta id="metaThemeColor" name="theme-color" content="#0E0F12" />
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -18,6 +20,7 @@
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
+  <div id="readProgress" class="read-progress" aria-hidden="true"></div>
   <a class="skip-link" href="#main" data-i18n="skip">Skip to content</a>
 
   <header class="nav-shell">
@@ -61,7 +64,7 @@
       </p>
 
       <div class="hero-actions">
-        <a class="btn btn-primary" href="#lab">Launch Interactive Lab</a>
+        <a class="btn btn-primary" href="#lab" data-i18n="ctaLab">Launch Interactive Lab</a>
         <a class="btn btn-line" href="#systems" data-i18n="ctaWork">Explore Selected Work</a>
         <a class="btn btn-quiet" href="#contact" data-i18n="ctaContact">Contact →</a>
       </div>
@@ -77,9 +80,9 @@
     <!-- [01] Live Interactive Engineering Lab -->
     <section id="lab" class="section container">
       <div class="sec-head">
-        <p class="eyebrow mono">[01] LIVE ENGINEERING LAB</p>
-        <h2 class="sec-title">Try the systems, don’t just read about them.</h2>
-        <p class="sec-sub">Interactive simulations grounded in real measured outputs: cancel a Valkey SSE stream in 15.4 ms, hit an atomic Lua 429 limit, or watch DevVault block the real <code>zod</code> symlink.</p>
+        <p class="eyebrow mono" data-i18n="labEyebrow">[01] LIVE ENGINEERING LAB</p>
+        <h2 class="sec-title" data-i18n="labTitle">Try the systems, don’t just read about them.</h2>
+        <p class="sec-sub" data-i18n="labSub">Interactive simulations grounded in real measured outputs: cancel a Valkey SSE stream in 15.4 ms, hit an atomic Lua 429 limit, or watch DevVault block the real zod symlink.</p>
       </div>
       <div class="lab-shell">
         <div class="lab-tabs" role="tablist" aria-label="Engineering lab systems">
@@ -238,10 +241,17 @@
   </footer>
 
   <dialog id="inspector" class="inspector" aria-labelledby="inspectorTitle"><div id="inspectorBody" class="inspector-inner"></div></dialog>
-  <dialog id="lightbox" class="lightbox" aria-label="Full-resolution plate preview"><img id="lightboxImg" src="" alt="" /></dialog>
+  <dialog id="lightbox" class="lightbox" aria-label="Full-resolution plate preview">
+    <div class="lightbox-bar mono">
+      <span id="lightboxCaption">Preview</span>
+      <button id="lightboxClose" class="ctrl-btn icon-btn" type="button" aria-label="Close preview">✕</button>
+    </div>
+    <img id="lightboxImg" src="" alt="" />
+  </dialog>
   <dialog id="cmdk" class="cmdk" aria-label="Command palette">
     <input id="cmdkInput" class="cmdk-input" type="text" placeholder="Type a command or jump to..." autocomplete="off" />
     <div id="cmdkList" class="cmdk-list"></div>
+    <div class="cmdk-foot mono" data-i18n="cmdkFooter">↑↓ navigate · ↵ select · esc close</div>
   </dialog>
   <div id="toast" class="toast mono" role="status" aria-live="polite"></div>
 
