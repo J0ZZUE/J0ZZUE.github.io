@@ -11,6 +11,7 @@ const state = {
   stageProj: "aether",
   stageIdx: 0,
   stagePlaying: !reducedMotion,
+  stageLiveMode: false,
   inspProj: null,
   inspIdx: 0,
   lastFocus: null,
@@ -58,11 +59,18 @@ function updatePlayBtn() {
 
 function restartStageTimer() {
   clearInterval(stageTimer);
-  if (state.stagePlaying) {
+  const bar = $("#stageTimerBar");
+  if (bar) {
+    bar.classList.remove("running");
+    void bar.offsetWidth;
+  }
+  if (state.stagePlaying && !state.stageLiveMode) {
+    if (bar && !reducedMotion) bar.classList.add("running");
     stageTimer = setInterval(() => {
       const p = PROJECTS.find((x) => x.id === state.stageProj) || PROJECTS[0];
       state.stageIdx = (state.stageIdx + 1) % p.tour.length;
       renderStage();
+      restartStageTimer();
     }, 3400);
   }
 }
@@ -72,14 +80,25 @@ function renderStage() {
   if (state.stageIdx >= p.tour.length) state.stageIdx = 0;
   const slide = p.tour[state.stageIdx];
   const img = $("#stageImg");
-  if (img && img.getAttribute("src") !== slide.src) {
-    img.style.opacity = "0.2";
-    img.src = slide.src;
-    img.alt = `${p.name} — ${slide.title[state.lang]}`;
-    img.onload = () => { img.style.opacity = "1"; };
+  const modeBtn = $("#stageModeBtn");
+  const dict = I18N[state.lang];
+  if (modeBtn) modeBtn.textContent = state.stageLiveMode ? dict.btnStepTour : dict.btnLiveDemo;
+
+  const targetSrc = state.stageLiveMode ? `assets/demos/${p.id}.webp` : slide.src;
+  if (img && img.getAttribute("src") !== targetSrc) {
+    const loader = new Image();
+    loader.src = targetSrc;
+    loader.decode?.().catch(() => {}).finally(() => {
+      img.style.opacity = "0.28";
+      img.src = targetSrc;
+      img.alt = state.stageLiveMode ? `${p.name} — Lossless Live Recording` : `${p.name} — ${slide.title[state.lang]}`;
+      requestAnimationFrame(() => { img.style.opacity = "1"; });
+    });
   }
-  const ct = $("#stageChromeTitle"); if (ct) ct.textContent = `${p.name} — ${slide.title[state.lang]}`;
-  const cs = $("#stageChromeStep"); if (cs) cs.textContent = `${String(state.stageIdx + 1).padStart(2, "0")} / ${String(p.tour.length).padStart(2, "0")}`;
+  const ct = $("#stageChromeTitle");
+  if (ct) ct.textContent = state.stageLiveMode ? `${p.name} — Lossless 1440×900 Recording` : `${p.name} — ${slide.title[state.lang]}`;
+  const cs = $("#stageChromeStep");
+  if (cs) cs.textContent = state.stageLiveMode ? "LIVE" : `${String(state.stageIdx + 1).padStart(2, "0")} / ${String(p.tour.length).padStart(2, "0")}`;
   const st = $("#storyTitle"); if (st) st.textContent = slide.title[state.lang];
   const sd = $("#storyDesc"); if (sd) sd.textContent = slide.desc[state.lang];
   const si = $("#stageInspect"); if (si) si.dataset.inspect = p.id;
@@ -274,13 +293,17 @@ if (!reducedMotion) {
 
 document.addEventListener("keydown", (ev) => {
   if ((ev.metaKey || ev.ctrlKey) && ev.key.toLowerCase() === "k") { ev.preventDefault(); openCmdk(); return; }
-  if ((ev.key === "Enter" || ev.key === " ") && ev.target.matches?.(".work-media[data-inspect]")) { ev.preventDefault(); openInspector(ev.target.dataset.inspect, ev.target); }
+  if ((ev.key === "Enter" || ev.key === " ") && ev.target.closest?.("[data-inspect]")) { ev.preventDefault(); const el = ev.target.closest("[data-inspect]"); openInspector(el.dataset.inspect, el); }
+  if ($("#inspector")?.open && state.inspProj) {
+    if (ev.key === "ArrowRight") { state.inspIdx = (state.inspIdx + 1) % state.inspProj.tour.length; renderInspectorBody(); }
+    if (ev.key === "ArrowLeft") { state.inspIdx = (state.inspIdx - 1 + state.inspProj.tour.length) % state.inspProj.tour.length; renderInspectorBody(); }
+  }
 });
 
 document.addEventListener("click", (ev) => {
   const tp = ev.target.closest("[data-theme-pick]"); if (tp) { applyTheme(tp.dataset.themePick); return; }
   const sp = ev.target.closest("[data-stage-proj]"); if (sp) { state.stageProj = sp.dataset.stageProj; state.stageIdx = 0; renderStage(); restartStageTimer(); return; }
-  const si = ev.target.closest("[data-stage-idx]"); if (si) { state.stageIdx = Number(si.dataset.stageIdx); renderStage(); restartStageTimer(); return; }
+  const si = ev.target.closest("[data-stage-idx]"); if (si) { state.stageLiveMode = false; state.stageIdx = Number(si.dataset.stageIdx); renderStage(); restartStageTimer(); return; }
   const ii = ev.target.closest("[data-insp-idx]"); if (ii) { state.inspIdx = Number(ii.dataset.inspIdx); renderInspectorBody(); return; }
   const insp = ev.target.closest("[data-inspect]"); if (insp) { openInspector(insp.dataset.inspect, insp); return; }
   const fb = ev.target.closest("[data-filter]");
@@ -296,6 +319,7 @@ document.addEventListener("click", (ev) => {
 $("#stagePrev")?.addEventListener("click", () => { const p = PROJECTS.find((x) => x.id === state.stageProj) || PROJECTS[0]; state.stageIdx = (state.stageIdx - 1 + p.tour.length) % p.tour.length; renderStage(); restartStageTimer(); });
 $("#stageNext")?.addEventListener("click", () => { const p = PROJECTS.find((x) => x.id === state.stageProj) || PROJECTS[0]; state.stageIdx = (state.stageIdx + 1) % p.tour.length; renderStage(); restartStageTimer(); });
 $("#stagePlay")?.addEventListener("click", () => { state.stagePlaying = !state.stagePlaying; updatePlayBtn(); restartStageTimer(); });
+$("#stageModeBtn")?.addEventListener("click", () => { state.stageLiveMode = !state.stageLiveMode; renderStage(); restartStageTimer(); });
 $("#langToggle")?.addEventListener("click", () => applyLang(state.lang === "en" ? "es" : "en"));
 $("#inspector")?.addEventListener("click", (ev) => { if (ev.target.id === "inspector") ev.target.close(); });
 $("#inspector")?.addEventListener("close", () => { state.lastFocus?.focus?.(); });

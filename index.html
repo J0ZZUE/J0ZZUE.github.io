@@ -114,8 +114,12 @@
         <div class="stage-chrome mono">
           <div class="chrome-dots" aria-hidden="true"><span></span><span></span><span></span></div>
           <div class="chrome-title" id="stageChromeTitle">Aether — Hybrid RAG Chat</div>
-          <div class="chrome-step" id="stageChromeStep">01 / 06</div>
+          <div style="display:flex;align-items:center;gap:10px">
+            <button id="stageModeBtn" class="ctrl-btn mono" type="button" style="height:24px;font-size:10px;padding:0 9px">▶ Live Recording</button>
+            <div class="chrome-step" id="stageChromeStep">01 / 06</div>
+          </div>
         </div>
+        <div class="stage-timer" aria-hidden="true"><div id="stageTimerBar" class="stage-timer-bar"></div></div>
         <div id="stageViewport" class="stage-viewport" title="Click to zoom full screen">
           <img id="stageImg" src="assets/tour/aether-01.webp" alt="Aether Hybrid RAG Chat" />
         </div>
