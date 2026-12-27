@@ -30,9 +30,8 @@
         <span>Jossue</span>
       </a>
       <div class="nav-links">
-        <a href="#lab">Lab</a>
-        <a href="#demos" data-i18n="navDemos">Demos</a>
         <a href="#systems" data-i18n="navWork">Work</a>
+        <a href="#studio" data-i18n="navDemos">Studio</a>
         <a href="#architecture" data-i18n="navArch">Architecture</a>
         <a href="#contact" data-i18n="navContact">Contact</a>
       </div>
@@ -64,8 +63,8 @@
       </p>
 
       <div class="hero-actions">
-        <a class="btn btn-primary" href="#lab" data-i18n="ctaLab">Launch Interactive Lab</a>
-        <a class="btn btn-line" href="#systems" data-i18n="ctaWork">Explore Selected Work</a>
+        <a class="btn btn-primary" href="#systems" data-i18n="ctaWork">Explore Selected Work</a>
+        <a class="btn btn-line" href="#studio" data-i18n="ctaLab">Open Engineering Studio</a>
         <a class="btn btn-quiet" href="#contact" data-i18n="ctaContact">Contact →</a>
       </div>
 
@@ -77,76 +76,11 @@
       </div>
     </section>
 
-    <!-- [01] Live Interactive Engineering Lab -->
-    <section id="lab" class="section container">
-      <div class="sec-head">
-        <p class="eyebrow mono" data-i18n="labEyebrow">[01] LIVE ENGINEERING LAB</p>
-        <h2 class="sec-title" data-i18n="labTitle">Try the systems, don’t just read about them.</h2>
-        <p class="sec-sub" data-i18n="labSub">Interactive simulations grounded in real measured outputs: cancel a Valkey SSE stream in 15.4 ms, hit an atomic Lua 429 limit, or watch DevVault block the real zod symlink.</p>
-      </div>
-      <div class="lab-shell">
-        <div class="lab-tabs" role="tablist" aria-label="Engineering lab systems">
-          <button class="lab-tab active" type="button" data-lab-tab="aether" role="tab" aria-selected="true">Aether · RAG &amp; SSE</button>
-          <button class="lab-tab" type="button" data-lab-tab="apiforge" role="tab" aria-selected="false">APIForge · Lua &amp; SSRF</button>
-          <button class="lab-tab" type="button" data-lab-tab="devvault" role="tab" aria-selected="false">DevVault · Air-Gap Audit</button>
-          <button class="lab-tab" type="button" data-lab-tab="folio" role="tab" aria-selected="false">Folio · Local-First Engine</button>
-        </div>
-        <div id="labStage" class="lab-stage"></div>
-      </div>
-    </section>
-
-    <!-- [02] 100%-Sharp Product Walkthrough Stage -->
-    <section id="demos" class="section container">
-      <div class="sec-head">
-        <p class="eyebrow mono" data-i18n="demoEyebrow">[02] INTERACTIVE WALKTHROUGH</p>
-        <h2 class="sec-title" data-i18n="demoTitle">Sharp, screen-by-screen demonstrations.</h2>
-        <p class="sec-sub" data-i18n="demoSub">True-color 1440×900 WebP plates — click the screen to zoom at full clarity.</p>
-      </div>
-
-      <div class="stage-tabs" role="tablist" aria-label="Walkthrough projects">
-        <button class="stage-tab active" type="button" data-stage-proj="aether" role="tab" aria-selected="true">Aether</button>
-        <button class="stage-tab" type="button" data-stage-proj="apiforge" role="tab" aria-selected="false">APIForge</button>
-        <button class="stage-tab" type="button" data-stage-proj="devvault" role="tab" aria-selected="false">DevVault</button>
-        <button class="stage-tab" type="button" data-stage-proj="folio" role="tab" aria-selected="false">Folio</button>
-      </div>
-
-      <div class="stage-frame">
-        <div class="stage-chrome mono">
-          <div class="chrome-dots" aria-hidden="true"><span></span><span></span><span></span></div>
-          <div class="chrome-title" id="stageChromeTitle">Aether — Hybrid RAG Chat</div>
-          <div style="display:flex;align-items:center;gap:10px">
-            <button id="stageModeBtn" class="ctrl-btn mono" type="button" style="height:24px;font-size:10px;padding:0 9px">▶ Live Recording</button>
-            <div class="chrome-step" id="stageChromeStep">01 / 06</div>
-          </div>
-        </div>
-        <div class="stage-timer" aria-hidden="true"><div id="stageTimerBar" class="stage-timer-bar"></div></div>
-        <div id="stageViewport" class="stage-viewport" title="Click to zoom full screen">
-          <img id="stageImg" src="assets/tour/aether-01.webp" alt="Aether Hybrid RAG Chat" />
-        </div>
-      </div>
-
-      <div class="storyboard">
-        <div>
-          <span class="story-title" id="storyTitle">Hybrid RAG Chat</span>
-          <p class="story-desc" id="storyDesc">Verifiable pgvector HNSW + RRF citations with 15.4 ms cooperative SSE cancellation via Valkey 8.</p>
-        </div>
-        <div class="story-controls">
-          <div class="chapter-pills" id="stageChapters" role="tablist" aria-label="Demo chapters"></div>
-          <div class="playback-btns">
-            <button id="stagePrev" class="ctrl-btn icon-btn" type="button" aria-label="Previous slide">‹</button>
-            <button id="stagePlay" class="ctrl-btn mono" type="button" aria-pressed="true" data-i18n="btnPause">Pause</button>
-            <button id="stageNext" class="ctrl-btn icon-btn" type="button" aria-label="Next slide">›</button>
-            <button id="stageInspect" class="btn btn-line btn-sm" type="button" data-inspect="aether" data-i18n="btnInspect">Inspect Architecture</button>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- [03] Selected Engineering Work -->
+    <!-- [01] Selected Engineering Work -->
     <section id="systems" class="section container">
       <div class="sec-head sec-head-row">
         <div>
-          <p class="eyebrow mono" data-i18n="workEyebrow">[03] SELECTED WORK</p>
+          <p class="eyebrow mono" data-i18n="workEyebrow">[01] SELECTED WORK</p>
           <h2 class="sec-title" data-i18n="workTitle">Production-oriented systems.</h2>
         </div>
         <div class="filter-bar" role="tablist" aria-label="Filter systems">
@@ -160,12 +94,79 @@
       <div id="workList" class="work-list"></div>
     </section>
 
-    <!-- [04] Architecture Blueprint & Swiss ADR Ledger -->
+    <!-- [02] Unified Interactive Engineering Studio -->
+    <div id="lab"></div><div id="demos"></div>
+    <section id="studio" class="section container">
+      <div class="sec-head">
+        <p class="eyebrow mono" data-i18n="labEyebrow">[02] INTERACTIVE ENGINEERING STUDIO</p>
+        <h2 class="sec-title" data-i18n="labTitle">Run the systems, inspect the plates, watch the recordings.</h2>
+        <p class="sec-sub" data-i18n="labSub">One unified studio per system: execute deterministic simulations grounded in real outputs, step through 1600×1000 lossless plates, or watch full 1440×900 recordings.</p>
+      </div>
+      <div class="studio-shell lab-shell">
+        <div class="studio-top">
+          <div class="lab-tabs" role="tablist" aria-label="Engineering studio systems">
+            <button class="lab-tab active" type="button" data-studio-sys="aether" role="tab" aria-selected="true">01 · Aether</button>
+            <button class="lab-tab" type="button" data-studio-sys="apiforge" role="tab" aria-selected="false">02 · APIForge</button>
+            <button class="lab-tab" type="button" data-studio-sys="devvault" role="tab" aria-selected="false">03 · DevVault</button>
+            <button class="lab-tab" type="button" data-studio-sys="folio" role="tab" aria-selected="false">04 · Folio</button>
+          </div>
+          <div class="studio-modes" role="tablist" aria-label="Studio mode">
+            <button class="mode-pill active mono" type="button" data-studio-mode="sim" role="tab" aria-selected="true" data-i18n="modeSim">⌘ Live Simulation</button>
+            <button class="mode-pill mono" type="button" data-studio-mode="plates" role="tab" aria-selected="false" data-i18n="modePlates">▣ Lossless Plates</button>
+            <button class="mode-pill mono" type="button" data-studio-mode="video" role="tab" aria-selected="false" data-i18n="modeVideo">▶ Studio Recording</button>
+          </div>
+        </div>
+
+        <div id="simPane">
+          <div id="labStage" class="lab-stage"></div>
+        </div>
+
+        <div id="platesPane" class="studio-media-pane" hidden>
+          <div class="stage-chrome mono">
+            <div class="chrome-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+            <div class="chrome-title" id="stageChromeTitle">Aether — Hybrid RAG Chat</div>
+            <div class="chrome-step" id="stageChromeStep">01 / 06</div>
+          </div>
+          <div class="stage-timer" aria-hidden="true"><div id="stageTimerBar" class="stage-timer-bar"></div></div>
+          <div id="stageViewport" class="stage-viewport" title="Click to zoom full screen">
+            <img id="stageImg" src="assets/tour/aether-01.webp" alt="Aether Hybrid RAG Chat" />
+          </div>
+          <div class="storyboard studio-story">
+            <div>
+              <span class="story-title" id="storyTitle">Hybrid RAG Chat</span>
+              <p class="story-desc" id="storyDesc">Verifiable pgvector HNSW + RRF citations with 15.4 ms cooperative SSE cancellation via Valkey 8.</p>
+            </div>
+            <div class="story-controls">
+              <div class="chapter-pills" id="stageChapters" role="tablist" aria-label="Demo chapters"></div>
+              <div class="playback-btns">
+                <button id="stagePrev" class="ctrl-btn icon-btn" type="button" aria-label="Previous slide">‹</button>
+                <button id="stagePlay" class="ctrl-btn mono" type="button" aria-pressed="true" data-i18n="btnPause">Pause</button>
+                <button id="stageNext" class="ctrl-btn icon-btn" type="button" aria-label="Next slide">›</button>
+                <button id="stageInspect" class="btn btn-line btn-sm" type="button" data-inspect="aether" data-i18n="btnInspect">Inspect Monograph</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div id="videoPane" class="studio-media-pane" hidden>
+          <div class="stage-chrome mono">
+            <div class="chrome-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+            <div class="chrome-title" id="videoChromeTitle">Aether — Lossless 1440×900 Recording</div>
+            <div class="chrome-step">LOSSLESS WEBP</div>
+          </div>
+          <div id="videoViewport" class="stage-viewport" title="Click to zoom full screen">
+            <img id="videoImg" src="assets/demos/aether.webp" alt="Aether lossless recording" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- [03] Architecture Blueprint, Visual SLOs & Swiss ADR Ledger -->
     <section id="architecture" class="section container">
       <div class="sec-head">
-        <p class="eyebrow mono" data-i18n="archEyebrow">[04] ARCHITECTURE &amp; EVIDENCE</p>
+        <p class="eyebrow mono" data-i18n="archEyebrow">[03] ARCHITECTURE &amp; MEASURED SLOS</p>
         <h2 class="sec-title" data-i18n="archTitle">Decisions recorded, not assumed.</h2>
-        <p class="sec-sub" data-i18n="archSub">Direct links to real Architecture Decision Records (ADRs) and reproducible benchmarks committed in each repository.</p>
+        <p class="sec-sub" data-i18n="archSub">Interactive system blueprint, measured latency headroom, and direct links to real ADRs and benchmarks.</p>
       </div>
       <div class="blueprint-wrap">
         <svg viewBox="0 0 1120 220" role="img" aria-label="Systems architecture flow diagram">
@@ -204,24 +205,21 @@
           </g>
         </svg>
       </div>
+      <div id="sloLedger" class="slo-ledger"></div>
       <div id="adrLedger" class="adr-ledger"></div>
     </section>
 
-    <!-- [05] Capabilities & Principles -->
-    <section id="stack" class="section container">
+    <!-- [04] Capabilities, Principles & Contact -->
+    <div id="stack"></div>
+    <section id="contact" class="section contact-band container">
       <div class="sec-head">
-        <p class="eyebrow mono" data-i18n="stackEyebrow">[05] CAPABILITIES &amp; PRINCIPLES</p>
+        <p class="eyebrow mono" data-i18n="stackEyebrow">[04] CAPABILITIES &amp; CONTACT</p>
         <h2 class="sec-title" data-i18n="stackTitle">Multi-runtime stack and standards.</h2>
       </div>
       <div id="stackGrid" class="stack-ledger"></div>
-      <div id="principlesGrid" class="principles-ledger"></div>
-    </section>
-
-    <!-- [06] Contact -->
-    <section id="contact" class="section contact-band container">
+      <div id="principlesGrid" class="principles-ledger" style="margin-bottom:64px"></div>
       <div class="contact-layout">
         <div>
-          <p class="eyebrow mono" data-i18n="contactEyebrow">[06] CONTACT &amp; AVAILABILITY</p>
           <h2 class="contact-title" data-i18n-html="contactTitleHtml">Available for selected <em>freelance</em> &amp; systems architecture.</h2>
           <p class="sec-sub" data-i18n="contactSub">Reach out directly for backend platforms, AI pipelines, AppSec tooling, or calm high-contrast web interfaces.</p>
           <div class="hero-actions" style="margin-top:28px">

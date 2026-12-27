@@ -1,4 +1,4 @@
-import { I18N, PROJECTS, ARCH_NOTES, STACK_COLUMNS, PRINCIPLES } from "./data.js";
+import { I18N, PROJECTS, SLO_BARS, ARCH_NOTES, STACK_COLUMNS, PRINCIPLES } from "./data.js";
 import { initLab } from "./lab.js";
 
 const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -11,7 +11,7 @@ const state = {
   stageProj: "aether",
   stageIdx: 0,
   stagePlaying: !reducedMotion,
-  stageLiveMode: false,
+  studioMode: "sim",
   inspProj: null,
   inspIdx: 0,
   lastFocus: null,
@@ -47,7 +47,50 @@ function applyLang(lang) {
   if (lt) lt.textContent = lang === "en" ? "ES" : "EN";
   const ci = $("#cmdkInput");
   if (ci && dict.cmdkPlaceholder) ci.placeholder = dict.cmdkPlaceholder;
-  renderStage(); renderWork(); renderAdrs(); renderStack(); renderPrinciples(); updatePlayBtn(); lab.rerender();
+  renderStage(); renderWork(); renderSloLedger(); renderAdrs(); renderStack(); renderPrinciples(); updatePlayBtn(); lab.rerender();
+}
+
+function setStudioSystem(sysId) {
+  state.stageProj = sysId;
+  state.stageIdx = 0;
+  lab.setTool(sysId);
+  $$("[data-studio-sys]").forEach((b) => {
+    const active = b.dataset.studioSys === sysId;
+    b.classList.toggle("active", active);
+    b.setAttribute("aria-selected", String(active));
+  });
+  const p = PROJECTS.find((x) => x.id === sysId) || PROJECTS[0];
+  const vi = $("#videoImg");
+  const vt = $("#videoChromeTitle");
+  if (vi) { vi.src = `assets/demos/${p.id}.webp`; vi.alt = `${p.name} — Lossless 1440×900 Recording`; }
+  if (vt) vt.textContent = `${p.name} — Lossless 1440×900 Recording`;
+  renderStage();
+  restartStageTimer();
+}
+
+function setStudioMode(mode) {
+  state.studioMode = mode;
+  $$("[data-studio-mode]").forEach((b) => {
+    const active = b.dataset.studioMode === mode;
+    b.classList.toggle("active", active);
+    b.setAttribute("aria-selected", String(active));
+  });
+  const sp = $("#simPane");
+  const pp = $("#platesPane");
+  const vp = $("#videoPane");
+  if (sp) sp.hidden = mode !== "sim";
+  if (pp) pp.hidden = mode !== "plates";
+  if (vp) vp.hidden = mode !== "video";
+  restartStageTimer();
+}
+
+function renderSloLedger() {
+  const el = $("#sloLedger"); if (!el) return;
+  el.innerHTML = SLO_BARS.map((s) => `<div class="slo-card">
+    <div class="slo-head"><span class="slo-sys">${esc(s.sys)}</span><span class="slo-val mono">${esc(s.metric)}</span></div>
+    <div class="slo-track"><div class="slo-fill tone-${s.tone}" style="width:${s.pct}%"></div></div>
+    <span class="slo-target mono">${esc(s.target)}</span>
+  </div>`).join("");
 }
 
 function updatePlayBtn() {
@@ -64,7 +107,7 @@ function restartStageTimer() {
     bar.classList.remove("running");
     void bar.offsetWidth;
   }
-  if (state.stagePlaying && !state.stageLiveMode) {
+  if (state.stagePlaying && state.studioMode === "plates") {
     if (bar && !reducedMotion) bar.classList.add("running");
     stageTimer = setInterval(() => {
       const p = PROJECTS.find((x) => x.id === state.stageProj) || PROJECTS[0];
@@ -80,25 +123,21 @@ function renderStage() {
   if (state.stageIdx >= p.tour.length) state.stageIdx = 0;
   const slide = p.tour[state.stageIdx];
   const img = $("#stageImg");
-  const modeBtn = $("#stageModeBtn");
-  const dict = I18N[state.lang];
-  if (modeBtn) modeBtn.textContent = state.stageLiveMode ? dict.btnStepTour : dict.btnLiveDemo;
-
-  const targetSrc = state.stageLiveMode ? `assets/demos/${p.id}.webp` : slide.src;
+  const targetSrc = slide.src;
   if (img && img.getAttribute("src") !== targetSrc) {
     const loader = new Image();
     loader.src = targetSrc;
     loader.decode?.().catch(() => {}).finally(() => {
       img.style.opacity = "0.28";
       img.src = targetSrc;
-      img.alt = state.stageLiveMode ? `${p.name} — Lossless Live Recording` : `${p.name} — ${slide.title[state.lang]}`;
+      img.alt = `${p.name} — ${slide.title[state.lang]}`;
       requestAnimationFrame(() => { img.style.opacity = "1"; });
     });
   }
   const ct = $("#stageChromeTitle");
-  if (ct) ct.textContent = state.stageLiveMode ? `${p.name} — Lossless 1440×900 Recording` : `${p.name} — ${slide.title[state.lang]}`;
+  if (ct) ct.textContent = `${p.name} — ${slide.title[state.lang]}`;
   const cs = $("#stageChromeStep");
-  if (cs) cs.textContent = state.stageLiveMode ? "LIVE" : `${String(state.stageIdx + 1).padStart(2, "0")} / ${String(p.tour.length).padStart(2, "0")}`;
+  if (cs) cs.textContent = `${String(state.stageIdx + 1).padStart(2, "0")} / ${String(p.tour.length).padStart(2, "0")}`;
   const st = $("#storyTitle"); if (st) st.textContent = slide.title[state.lang];
   const sd = $("#storyDesc"); if (sd) sd.textContent = slide.desc[state.lang];
   const si = $("#stageInspect"); if (si) si.dataset.inspect = p.id;
@@ -134,7 +173,7 @@ function renderWork() {
         <p class="work-summary">${esc(p.summary[state.lang])}</p>
         <p class="work-metric mono" style="color:var(--sage)">◆ ${esc(p.metric[state.lang])}</p>
         <p class="work-stack mono">${p.stack.map(esc).join(" · ")}</p>
-        <div class="work-actions"><button class="text-link" type="button" data-inspect="${p.id}">${esc(dict.btnInspect)} →</button>${repoAction}</div>
+        <div class="work-actions"><button class="text-link" type="button" data-inspect="${p.id}">${esc(dict.btnInspect)} →</button><button class="text-link" type="button" data-open-studio="${p.id}">⌘ ${esc(dict.btnOpenStudio)}</button>${repoAction}</div>
       </div>
     </article>`;
   }).join("");
@@ -301,9 +340,12 @@ document.addEventListener("keydown", (ev) => {
 });
 
 document.addEventListener("click", (ev) => {
+  const sysBtn = ev.target.closest("[data-studio-sys]"); if (sysBtn) { setStudioSystem(sysBtn.dataset.studioSys); return; }
+  const modeBtn = ev.target.closest("[data-studio-mode]"); if (modeBtn) { setStudioMode(modeBtn.dataset.studioMode); return; }
+  const openSt = ev.target.closest("[data-open-studio]"); if (openSt) { setStudioSystem(openSt.dataset.openStudio); setStudioMode("sim"); $("#studio")?.scrollIntoView({ behavior: "smooth" }); return; }
   const tp = ev.target.closest("[data-theme-pick]"); if (tp) { applyTheme(tp.dataset.themePick); return; }
-  const sp = ev.target.closest("[data-stage-proj]"); if (sp) { state.stageProj = sp.dataset.stageProj; state.stageIdx = 0; renderStage(); restartStageTimer(); return; }
-  const si = ev.target.closest("[data-stage-idx]"); if (si) { state.stageLiveMode = false; state.stageIdx = Number(si.dataset.stageIdx); renderStage(); restartStageTimer(); return; }
+  const sp = ev.target.closest("[data-stage-proj]"); if (sp) { setStudioSystem(sp.dataset.stageProj); return; }
+  const si = ev.target.closest("[data-stage-idx]"); if (si) { state.stageIdx = Number(si.dataset.stageIdx); renderStage(); restartStageTimer(); return; }
   const ii = ev.target.closest("[data-insp-idx]"); if (ii) { state.inspIdx = Number(ii.dataset.inspIdx); renderInspectorBody(); return; }
   const insp = ev.target.closest("[data-inspect]"); if (insp) { openInspector(insp.dataset.inspect, insp); return; }
   const fb = ev.target.closest("[data-filter]");
@@ -319,7 +361,10 @@ document.addEventListener("click", (ev) => {
 $("#stagePrev")?.addEventListener("click", () => { const p = PROJECTS.find((x) => x.id === state.stageProj) || PROJECTS[0]; state.stageIdx = (state.stageIdx - 1 + p.tour.length) % p.tour.length; renderStage(); restartStageTimer(); });
 $("#stageNext")?.addEventListener("click", () => { const p = PROJECTS.find((x) => x.id === state.stageProj) || PROJECTS[0]; state.stageIdx = (state.stageIdx + 1) % p.tour.length; renderStage(); restartStageTimer(); });
 $("#stagePlay")?.addEventListener("click", () => { state.stagePlaying = !state.stagePlaying; updatePlayBtn(); restartStageTimer(); });
-$("#stageModeBtn")?.addEventListener("click", () => { state.stageLiveMode = !state.stageLiveMode; renderStage(); restartStageTimer(); });
+$("#videoViewport")?.addEventListener("click", () => {
+  const src = $("#videoImg")?.getAttribute("src"); if (!src) return;
+  openLightbox(src, $("#videoChromeTitle")?.textContent || "Lossless Recording");
+});
 $("#langToggle")?.addEventListener("click", () => applyLang(state.lang === "en" ? "es" : "en"));
 $("#inspector")?.addEventListener("click", (ev) => { if (ev.target.id === "inspector") ev.target.close(); });
 $("#inspector")?.addEventListener("close", () => { state.lastFocus?.focus?.(); });

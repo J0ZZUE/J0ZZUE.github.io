@@ -443,13 +443,17 @@ export function initLab(getLang) {
 
   return {
     rerender: render,
+    setTool(tool) {
+      activeTool = tool;
+      render();
+    },
     launch(tool, opts = {}) {
       activeTool = tool;
       if (tool === "aether" && opts.scenario) aetherScenario = opts.scenario;
       if (tool === "devvault" && opts.repo) dvRepo = opts.repo;
       if (tool === "folio" && opts.scenario) folioScenario = opts.scenario;
       render();
-      document.getElementById("lab")?.scrollIntoView({ behavior: "smooth" });
+      document.getElementById("studio")?.scrollIntoView({ behavior: "smooth" });
       if (tool === "aether" && opts.autorun) setTimeout(runAether, 250);
       if (tool === "devvault" && opts.autorun) setTimeout(runDevvault, 250);
       if (tool === "folio" && opts.autorun) setTimeout(runFolio, 250);
