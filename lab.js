@@ -33,6 +33,9 @@ export function initLab(getLang) {
   let dvRepo = "express";
   let dvTimer = null;
 
+  let folioScenario = "docx";
+  let folioTimer = null;
+
   const root = document.getElementById("labStage");
   if (!root) return { runCommand: () => {} };
 
@@ -53,6 +56,7 @@ export function initLab(getLang) {
   function render() {
     stopAetherTimers();
     clearInterval(dvTimer);
+    clearInterval(folioTimer);
     const isEs = getLang() === "es";
 
     document.querySelectorAll("[data-lab-tab]").forEach((b) => {
@@ -122,7 +126,7 @@ export function initLab(getLang) {
           <pre id="labOut" class="lab-out mono">${isEs ? "// Dispara peticiones para probar el rate limit atómico en Lua, SsrfGuard y revocación Pub/Sub." : "// Fire requests to test atomic Lua rate limiting, SsrfGuard, and Pub/Sub key revocation."}</pre>
         </div>`;
       bindApiforge();
-    } else {
+    } else if (activeTool === "devvault") {
       const r = DEVVAULT_REPOS[dvRepo];
       root.innerHTML = `
         <div class="lab-toolbar">
@@ -148,6 +152,33 @@ export function initLab(getLang) {
           <pre id="labOut" class="lab-out mono">${isEs ? "// Selecciona un repositorio real del benchmark y ejecuta el pipeline de 4 contenedores." : "// Select a real benchmarked repository and run the 4-container isolated pipeline."}</pre>
         </div>`;
       bindDevvault();
+    } else {
+      root.innerHTML = `
+        <div class="lab-toolbar">
+          <div class="lab-chips">
+            <button class="lab-chip ${folioScenario === "docx" ? "active" : ""}" data-fl-sc="docx">PDF → DOCX (&lt;w:tbl&gt;)</button>
+            <button class="lab-chip ${folioScenario === "ocr" ? "active" : ""}" data-fl-sc="ocr">Offline OCR + Deskew</button>
+            <button class="lab-chip ${folioScenario === "aes" ? "active" : ""}" data-fl-sc="aes">AES-256 + Bates Stamp</button>
+          </div>
+          <div class="lab-btns">
+            <button id="flRun" class="btn btn-primary btn-sm" type="button">${isEs ? "Ejecutar motor local" : "Run Local Engine"}</button>
+            <button class="btn btn-quiet btn-sm mono" type="button" data-open-webp="assets/demos/folio.webp">▶ ${isEs ? "Demo 24-bit" : "24-bit Demo"}</button>
+          </div>
+        </div>
+        <div class="lab-pipeline mono" id="labPipeline">
+          <div class="pipe-step" data-step="0"><span class="pipe-dot"></span>01 · OPFS Read</div>
+          <div class="pipe-step" data-step="1"><span class="pipe-dot"></span>02 · Web Worker / WASM</div>
+          <div class="pipe-step" data-step="2"><span class="pipe-dot"></span>03 · OOXML / AES-256</div>
+          <div class="pipe-step" data-step="3"><span class="pipe-dot"></span>04 · 0 B Uploaded</div>
+        </div>
+        <div class="lab-console">
+          <div class="lab-console-head mono">
+            <span>OPFS · Web Worker · fetch/sendBeacon = 0 bytes (Private · Proprietary)</span>
+            <span id="labStatus" class="lab-status mono tone-neutral">READY</span>
+          </div>
+          <pre id="labOut" class="lab-out mono">${isEs ? "// Selecciona un flujo documental local-first y ejecútalo sin subir ningún archivo a la red." : "// Select a local-first document workflow and run it with zero network uploads."}</pre>
+        </div>`;
+      bindFolio();
     }
   }
 
@@ -358,6 +389,52 @@ export function initLab(getLang) {
     document.getElementById("dvRun")?.addEventListener("click", runDevvault);
   }
 
+  function runFolio() {
+    const out = document.getElementById("labOut");
+    if (!out) return;
+    clearInterval(folioTimer);
+    out.textContent = "";
+    const scenarios = {
+      docx: [
+        "[opfs]   opened invoice-q4.pdf locally (0 bytes uploaded)",
+        "[worker] detecting vector lines & tabular cell geometry...",
+        "[ooxml]  reconstructed <w:tbl> with borders & cell spans",
+        "[done]   invoice-q4.docx ready · 100% browser-native (53/53 Vitest)",
+      ],
+      ocr: [
+        "[opfs]   loaded scan-batch.pdf into isolated Web Worker",
+        "[canvas] preprocessing contrast enhancement & deskew alignment",
+        "[wasm]   tesseract.js (spa+eng) embedded invisible text layer",
+        "[done]   searchable PDF ready offline · PWA Service Worker cached",
+      ],
+      aes: [
+        "[opfs]   loaded confidential-docket.pdf (48 pages, 0 network calls)",
+        "[bates]  stamped FOLIO-0001 .. FOLIO-0048 across footer margins",
+        "[crypto] applied AES-256 encryption + SHA-256 integrity hash",
+        "[done]   encrypted PDF written directly to disk · 0 B uploaded",
+      ],
+    };
+    const steps = scenarios[folioScenario] || scenarios.docx;
+    let i = 0;
+    setStatus("RUNNING LOCALLY...", "neutral");
+    folioTimer = setInterval(() => {
+      out.textContent += (i === 0 ? "" : "\n") + steps[i];
+      setPipe(steps.map((_, idx) => (idx <= i ? "pass" : "")));
+      i += 1;
+      if (i >= steps.length) {
+        clearInterval(folioTimer);
+        setStatus("DONE · 0 B UPLOADED", "ok");
+      }
+    }, 340);
+  }
+
+  function bindFolio() {
+    root.querySelectorAll("[data-fl-sc]").forEach((b) => {
+      b.addEventListener("click", () => { folioScenario = b.dataset.flSc; render(); });
+    });
+    document.getElementById("flRun")?.addEventListener("click", runFolio);
+  }
+
   document.querySelectorAll("[data-lab-tab]").forEach((b) => {
     b.addEventListener("click", () => { activeTool = b.dataset.labTab; render(); });
   });
@@ -370,10 +447,12 @@ export function initLab(getLang) {
       activeTool = tool;
       if (tool === "aether" && opts.scenario) aetherScenario = opts.scenario;
       if (tool === "devvault" && opts.repo) dvRepo = opts.repo;
+      if (tool === "folio" && opts.scenario) folioScenario = opts.scenario;
       render();
       document.getElementById("lab")?.scrollIntoView({ behavior: "smooth" });
       if (tool === "aether" && opts.autorun) setTimeout(runAether, 250);
       if (tool === "devvault" && opts.autorun) setTimeout(runDevvault, 250);
+      if (tool === "folio" && opts.autorun) setTimeout(runFolio, 250);
       if (tool === "apiforge" && opts.burst) setTimeout(() => document.getElementById("afBurst")?.click(), 250);
     }
   };
