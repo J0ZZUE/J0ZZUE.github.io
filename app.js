@@ -175,23 +175,28 @@ function showToast(msg) {
 
 /* Command Palette (Cmd+K / Ctrl+K) */
 const COMMANDS = [
-  { label: "Lab: Run Aether Hybrid RAG Stream", hint: "LAB", run: () => lab.launch("aether", { scenario: "rag", autorun: true }) },
-  { label: "Lab: Trigger APIForge Lua 429 Burst", hint: "LAB", run: () => lab.launch("apiforge", { burst: true }) },
-  { label: "Lab: Audit colinhacks/zod (Symlink Block)", hint: "LAB", run: () => lab.launch("devvault", { repo: "zod", autorun: true }) },
-  { label: "Theme: Obsidian Brass (Dark Warm)", hint: "THEME", run: () => applyTheme("brass") },
-  { label: "Theme: Atelier Paper (Archival Light)", hint: "THEME", run: () => applyTheme("paper") },
-  { label: "Theme: Midnight Slate (Dark Cool)", hint: "THEME", run: () => applyTheme("slate") },
-  { label: "Language: Toggle EN / ES", hint: "LANG", run: () => applyLang(state.lang === "en" ? "es" : "en") },
-  { label: "Jump to Selected Work", hint: "NAV", run: () => $("#systems")?.scrollIntoView({ behavior: "smooth" }) },
-  { label: "Jump to Architecture & ADRs", hint: "NAV", run: () => $("#architecture")?.scrollIntoView({ behavior: "smooth" }) },
-  { label: "Copy Email: kpojos2@gmail.com", hint: "COPY", run: () => navigator.clipboard?.writeText("kpojos2@gmail.com").then(() => showToast("Copied · kpojos2@gmail.com")) },
+  { label: { en: "Lab: Run Aether Hybrid RAG Stream", es: "Lab: Ejecutar stream RAG híbrido de Aether" }, hint: "LAB", run: () => lab.launch("aether", { scenario: "rag", autorun: true }) },
+  { label: { en: "Lab: Trigger APIForge Lua 429 Burst", es: "Lab: Disparar ráfaga Lua 429 en APIForge" }, hint: "LAB", run: () => lab.launch("apiforge", { burst: true }) },
+  { label: { en: "Lab: Audit colinhacks/zod (Symlink Block)", es: "Lab: Auditar colinhacks/zod (bloqueo symlink)" }, hint: "LAB", run: () => lab.launch("devvault", { repo: "zod", autorun: true }) },
+  { label: { en: "Lab: Run Folio Local PDF → DOCX (<w:tbl>)", es: "Lab: Ejecutar Folio local PDF → DOCX (<w:tbl>)" }, hint: "LAB", run: () => lab.launch("folio", { scenario: "docx", autorun: true }) },
+  { label: { en: "Watch 24-bit Demo: Aether", es: "Ver Demo 24-bit: Aether" }, hint: "DEMO", run: () => openLightbox("assets/demos/aether.webp", "Aether — 24-bit Demo") },
+  { label: { en: "Watch 24-bit Demo: APIForge", es: "Ver Demo 24-bit: APIForge" }, hint: "DEMO", run: () => openLightbox("assets/demos/apiforge.webp", "APIForge — 24-bit Demo") },
+  { label: { en: "Watch 24-bit Demo: DevVault", es: "Ver Demo 24-bit: DevVault" }, hint: "DEMO", run: () => openLightbox("assets/demos/devvault.webp", "DevVault — 24-bit Demo") },
+  { label: { en: "Watch 24-bit Demo: Folio (Private)", es: "Ver Demo 24-bit: Folio (Privado)" }, hint: "DEMO", run: () => openLightbox("assets/demos/folio.webp", "Folio — 24-bit Demo") },
+  { label: { en: "Theme: Obsidian Brass (Dark Warm)", es: "Tema: Obsidian Brass (Oscuro cálido)" }, hint: "THEME", run: () => applyTheme("brass") },
+  { label: { en: "Theme: Atelier Paper (Archival Light)", es: "Tema: Atelier Paper (Claro editorial)" }, hint: "THEME", run: () => applyTheme("paper") },
+  { label: { en: "Theme: Midnight Slate (Dark Cool)", es: "Tema: Midnight Slate (Oscuro frío)" }, hint: "THEME", run: () => applyTheme("slate") },
+  { label: { en: "Language: Toggle EN / ES", es: "Idioma: Cambiar EN / ES" }, hint: "LANG", run: () => applyLang(state.lang === "en" ? "es" : "en") },
+  { label: { en: "Jump to Selected Work", es: "Ir a Trabajo Seleccionado" }, hint: "NAV", run: () => $("#systems")?.scrollIntoView({ behavior: "smooth" }) },
+  { label: { en: "Jump to Architecture & ADRs", es: "Ir a Arquitectura y ADRs" }, hint: "NAV", run: () => $("#architecture")?.scrollIntoView({ behavior: "smooth" }) },
+  { label: { en: "Copy Email: kpojos2@gmail.com", es: "Copiar correo: kpojos2@gmail.com" }, hint: "COPY", run: () => navigator.clipboard?.writeText("kpojos2@gmail.com").then(() => showToast(state.lang === "es" ? "Copiado · kpojos2@gmail.com" : "Copied · kpojos2@gmail.com")) },
 ];
 
 function renderCmdkList(q = "") {
   const list = $("#cmdkList"); if (!list) return;
   const term = q.trim().toLowerCase();
-  const hits = COMMANDS.filter((c) => c.label.toLowerCase().includes(term) || c.hint.toLowerCase().includes(term));
-  list.innerHTML = hits.map((c, i) => `<button class="cmdk-item ${i === 0 ? "active" : ""}" type="button" data-cmdk-idx="${COMMANDS.indexOf(c)}"><span>${esc(c.label)}</span><span class="cmdk-hint mono">${c.hint}</span></button>`).join("") || `<div style="padding:14px;color:var(--ink-3);font-size:13px">No matching commands</div>`;
+  const hits = COMMANDS.filter((c) => c.label[state.lang].toLowerCase().includes(term) || c.hint.toLowerCase().includes(term));
+  list.innerHTML = hits.map((c, i) => `<button class="cmdk-item ${i === 0 ? "active" : ""}" type="button" data-cmdk-idx="${COMMANDS.indexOf(c)}"><span>${esc(c.label[state.lang])}</span><span class="cmdk-hint mono">${c.hint}</span></button>`).join("") || `<div style="padding:14px;color:var(--ink-3);font-size:13px">${esc(I18N[state.lang].cmdkEmpty || "No matching commands")}</div>`;
 }
 
 function openCmdk() {

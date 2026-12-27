@@ -273,6 +273,12 @@ body {
 /* Architecture Blueprint & ADR Ledger */
 .blueprint-wrap { padding: 22px; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); margin-bottom: 28px; }
 .blueprint-wrap svg { width: 100%; height: auto; display: block; }
+@keyframes bpFlow { to { stroke-dashoffset: -28; } }
+.bp-flow { animation: bpFlow 1.8s linear infinite; }
+.bp-node { cursor: pointer; outline: none; }
+.bp-node rect { transition: stroke 0.16s ease, fill 0.16s ease; }
+.bp-node:hover rect, .bp-node:focus-visible rect { stroke: var(--accent); fill: var(--tint); }
+@media (prefers-reduced-motion: reduce) { .bp-flow { animation: none; } }
 .adr-ledger { border-top: 1px solid var(--line); }
 .adr-row { display: grid; grid-template-columns: 180px 110px minmax(0, 1fr) 28px; gap: 20px; align-items: center; padding: 20px 8px; border-bottom: 1px solid var(--line); text-decoration: none; color: var(--ink); transition: background-color 0.16s ease, padding-left 0.16s ease; }
 .adr-row:hover { background: var(--surface); padding-left: 14px; }
